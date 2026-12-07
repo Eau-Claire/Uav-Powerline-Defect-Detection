@@ -1,0 +1,7 @@
+file,versions
+defense/07_deployed_seed85/mf04_perf/2026-11-22_1323/results.json,196.3; 196.3173828125; 196.31787109375; 196.33203125; 196.33251953125; 196.341796875; 196.35107421875; 196.3564453125; 212.8466796875; 277.1; 277.1064453125; 277.111328125
+defense/07_deployed_seed85/mf04_perf/2026-11-22_1424/results.json,196.35595703125; 196.3564453125; 196.4; 277.1; 277.111328125
+defense/camber_logs/finding_seed/seed36/curated_rtdetr100/train.log,3.13
+defense/camber_logs/finding_seed/seed36/raw_rtdetr100/train.log,3.13
+defense/camber_logs/finding_seed/seed36_rtdetr_ddpfix/raw_rtdetr50/train.log,14.55; 3.13; 78.68
+defense/camber_logs/finding_seed/seed36_rtdetr_dnfix/raw_rtdetr50/train.log,14.55; 3.13; 78.68

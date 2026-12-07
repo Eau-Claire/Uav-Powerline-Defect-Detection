@@ -1,0 +1,131 @@
+{
+  "raw": {
+    "train": {
+      "status": "AVAILABLE",
+      "images": 18334,
+      "boxes": 25807,
+      "classes": {
+        "bird_nest": 6136,
+        "broken_strand": 2030,
+        "foreign_object": 1491,
+        "insulator": 8665,
+        "insulator_broken": 6236,
+        "insulator_flashover": 1249
+      }
+    },
+    "val": {
+      "status": "AVAILABLE",
+      "images": 2272,
+      "boxes": 2903,
+      "classes": {
+        "bird_nest": 821,
+        "broken_strand": 252,
+        "foreign_object": 98,
+        "insulator": 778,
+        "insulator_broken": 791,
+        "insulator_flashover": 163
+      }
+    },
+    "test": {
+      "status": "MISSING",
+      "images": null,
+      "boxes": null,
+      "classes": {}
+    }
+  },
+  "curated": {
+    "train": {
+      "status": "AVAILABLE",
+      "images": 17903,
+      "boxes": 25811,
+      "classes": {
+        "bird_nest": 6160,
+        "broken_strand": 1935,
+        "foreign_object": 961,
+        "insulator": 9078,
+        "insulator_broken": 6424,
+        "insulator_flashover": 1253
+      }
+    },
+    "val": {
+      "status": "AVAILABLE",
+      "images": 2271,
+      "boxes": 3204,
+      "classes": {
+        "bird_nest": 830,
+        "broken_strand": 252,
+        "foreign_object": 62,
+        "insulator": 1087,
+        "insulator_broken": 810,
+        "insulator_flashover": 163
+      }
+    },
+    "test": {
+      "status": "AVAILABLE",
+      "images": 1931,
+      "boxes": 2850,
+      "classes": {
+        "bird_nest": 178,
+        "broken_strand": 134,
+        "foreign_object": 112,
+        "insulator": 1478,
+        "insulator_broken": 823,
+        "insulator_flashover": 125
+      }
+    }
+  },
+  "test_v5": {
+    "train": {
+      "status": "MISSING",
+      "images": null,
+      "boxes": null,
+      "classes": {}
+    },
+    "val": {
+      "status": "MISSING",
+      "images": null,
+      "boxes": null,
+      "classes": {}
+    },
+    "test": {
+      "status": "AVAILABLE",
+      "images": 1931,
+      "boxes": 2769,
+      "classes": {
+        "bird_nest": 177,
+        "broken_strand": 126,
+        "foreign_object": 111,
+        "insulator": 1422,
+        "insulator_broken": 809,
+        "insulator_flashover": 124
+      }
+    }
+  },
+  "test_operational_v5": {
+    "train": {
+      "status": "MISSING",
+      "images": null,
+      "boxes": null,
+      "classes": {}
+    },
+    "val": {
+      "status": "MISSING",
+      "images": null,
+      "boxes": null,
+      "classes": {}
+    },
+    "test": {
+      "status": "AVAILABLE",
+      "images": 1871,
+      "boxes": 2467,
+      "classes": {
+        "bird_nest": 172,
+        "broken_strand": 126,
+        "foreign_object": 111,
+        "insulator": 1130,
+        "insulator_broken": 804,
+        "insulator_flashover": 124
+      }
+    }
+  }
+}

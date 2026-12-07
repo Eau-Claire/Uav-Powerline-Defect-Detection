@@ -1,0 +1,16 @@
+requirement,reviewer,status,evidence_or_next_action
+Random removal baseline,R1,MISSING,"Cần train/eval đối chứng, số lần loại bỏ phải khớp curation thật."
+Correction-only và removal-only,"R1, R2",MISSING,Cần tách rule sửa nhãn khỏi rule xóa ảnh/box.
+Ít nhất 3 random seeds,"R1, R2",PARTIAL,Seed 42/36/85 có log; RT-DETR-R101 seed 36/85 chưa hoàn tất.
+Low-cost curation baseline,R1,MISSING,Cần chốt baseline heuristic không dùng model/reviewer.
+Cách xác định ảnh synthetic,R1,AVAILABLE,Rule D dùng prefix v65_syn và audit unseen foreign_object.
+"Số người review, tiêu chí, thời gian","R1, R2",PARTIAL,Có decision log/tiêu chí; thiếu reviewer identity hoặc thời gian nếu CSV không ghi.
+Inter-reviewer agreement,R1,MISSING,Chỉ tính được khi cùng mẫu có ít nhất hai reviewer độc lập.
+Thống kê sáu dataset nguồn,"R2, R3",MISSING,Cần manifest nguồn hoặc dataset gốc được mount.
+Original-to-unified class mapping,"R2, R3",PARTIAL,Cần gom mapping rải rác thành một bảng chuẩn.
+Source overlap và deduplication,"R2, R3",AVAILABLE,"Có exact hash, dHash và leakage audit."
+Độ chính xác annotation đã sửa,R2,PARTIAL,Có log duyệt broken_strand; 215 insulator chưa duyệt từng box.
+Độ tin cậy validation và test,R2,PARTIAL,Có label/version audit; cần audit mẫu độc lập nếu reviewer yêu cầu.
+Training convergence sau 50 epochs,R1,AVAILABLE,"Có results.csv/training curves, trừ một số run thiếu log."
+PyTorch và CUDA version,R1,AVAILABLE,Trích trực tiếp từ log bằng cell 3.
+Source-specific generalization,R3,MISSING,Cần source_id theo ảnh để đánh giá leave-one-source-out/per-source.

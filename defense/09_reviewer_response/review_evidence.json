@@ -1,0 +1,38 @@
+[
+  {
+    "status": "AVAILABLE",
+    "path": "data/label_audit/review_decisions.csv",
+    "rows": 500,
+    "fields": [
+      "split",
+      "image",
+      "space",
+      "class6",
+      "x",
+      "y",
+      "decision",
+      "reason",
+      "w",
+      "h"
+    ],
+    "reviewer_fields": [],
+    "reviewer_count": 0,
+    "inter_reviewer_agreement": "MISSING"
+  },
+  {
+    "status": "AVAILABLE",
+    "path": "defense/04_seed42_other_evals/results/targeted_audit_test_main_v1_nms50/review_progress.csv",
+    "rows": 200,
+    "fields": [
+      "﻿audit_class",
+      "selection",
+      "rank",
+      "image",
+      "review_verdict",
+      "review_note"
+    ],
+    "reviewer_fields": [],
+    "reviewer_count": 0,
+    "inter_reviewer_agreement": "MISSING"
+  }
+]
