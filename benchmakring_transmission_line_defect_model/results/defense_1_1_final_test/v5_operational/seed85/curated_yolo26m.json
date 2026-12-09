@@ -1,0 +1,56 @@
+{
+  "run_key": "yolo26m",
+  "model_key": "yolo26m",
+  "checkpoint_path": "D:\\Data-Centric-UAV-Powerline-Defect-Detection\\Uav-Powerline-Defect-Detection\\weights\\defense_1_1_final_test\\seed85\\curated_yolo26m\\best.pt",
+  "evaluation_split": "test",
+  "evaluation_dataset_yaml": "D:\\Data-Centric-UAV-Powerline-Defect-Detection\\Uav-Powerline-Defect-Detection\\benchmakring_transmission_line_defect_model\\results\\defense_1_1_final_test\\v5_operational\\dataset_local.yaml",
+  "images_evaluated": "all",
+  "accuracy": {
+    "precision": 0.8251,
+    "recall": 0.6803,
+    "f1_score": 0.7457,
+    "mAP50": 0.7615,
+    "mAP50_95": 0.4257,
+    "MEAN_5_defect_ap50": 0.7211,
+    "per_class": {
+      "insulator": {
+        "ap50": 0.9635,
+        "ap50_95": 0.7655
+      },
+      "insulator_broken": {
+        "ap50": 0.7983,
+        "ap50_95": 0.3928
+      },
+      "insulator_flashover": {
+        "ap50": 0.6947,
+        "ap50_95": 0.2539
+      },
+      "bird_nest": {
+        "ap50": 0.8819,
+        "ap50_95": 0.4566
+      },
+      "foreign_object": {
+        "ap50": 0.6243,
+        "ap50_95": 0.3922
+      },
+      "broken_strand": {
+        "ap50": 0.6061,
+        "ap50_95": 0.2935
+      }
+    }
+  },
+  "hardware": {
+    "parameters_m": 21.75,
+    "gflops": 67.87,
+    "latency_ms": 22.63,
+    "fps": 44.2,
+    "inference_peak_vram_mb": 620.3
+  },
+  "evaluated_at": "2026-12-09 14:20:16",
+  "group": "seed85",
+  "run": "curated_yolo26m",
+  "test_set": "v5_operational",
+  "checkpoint_origin": "stash://bunpmc/projects/finding_seed/seed85/curated_yolo26m/weights/best.pt",
+  "checkpoint_sha256": "8682baa083ba5148d378762ddba5c5176cafaedd72b0c2eb369d3ea992924f16",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

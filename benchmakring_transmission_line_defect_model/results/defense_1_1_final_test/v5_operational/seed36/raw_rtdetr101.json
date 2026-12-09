@@ -1,0 +1,56 @@
+{
+  "run_key": "rtdetr101",
+  "model_key": "rtdetr101",
+  "checkpoint_path": "D:\\Data-Centric-UAV-Powerline-Defect-Detection\\Uav-Powerline-Defect-Detection\\weights\\defense_1_1_final_test\\seed36\\raw_rtdetr101\\best.pt",
+  "evaluation_split": "test",
+  "evaluation_dataset_yaml": "D:\\Data-Centric-UAV-Powerline-Defect-Detection\\Uav-Powerline-Defect-Detection\\benchmakring_transmission_line_defect_model\\results\\defense_1_1_final_test\\v5_operational\\dataset_local.yaml",
+  "images_evaluated": 1871,
+  "accuracy": {
+    "precision": 0.839,
+    "recall": 0.6957,
+    "f1_score": 0.7607,
+    "mAP50": 0.7145,
+    "mAP50_95": 0.3931,
+    "MEAN_5_defect_ap50": 0.707,
+    "per_class": {
+      "insulator": {
+        "ap50": 0.7517,
+        "ap50_95": 0.561
+      },
+      "insulator_broken": {
+        "ap50": 0.7862,
+        "ap50_95": 0.3899
+      },
+      "insulator_flashover": {
+        "ap50": 0.6164,
+        "ap50_95": 0.2259
+      },
+      "bird_nest": {
+        "ap50": 0.898,
+        "ap50_95": 0.4571
+      },
+      "foreign_object": {
+        "ap50": 0.6611,
+        "ap50_95": 0.452
+      },
+      "broken_strand": {
+        "ap50": 0.5733,
+        "ap50_95": 0.2725
+      }
+    }
+  },
+  "hardware": {
+    "parameters_m": 76.4,
+    "gflops": 261.23,
+    "latency_ms": 55.28,
+    "fps": 18.1,
+    "inference_peak_vram_mb": 1398.6
+  },
+  "evaluated_at": "2026-12-09 14:00:37",
+  "group": "seed36",
+  "run": "raw_rtdetr101",
+  "test_set": "v5_operational",
+  "checkpoint_origin": "stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100/weights/best.pt",
+  "checkpoint_sha256": "e2e2011ee6c3cdf9573180085e4bedf0ac22ea14f60254194e4f64ba5f6c4780",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
