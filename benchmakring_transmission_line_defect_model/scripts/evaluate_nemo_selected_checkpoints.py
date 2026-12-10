@@ -28,6 +28,9 @@ import torch
 import yaml
 from PIL import Image
 
+if not hasattr(np, "trapz"):  # numpy>=2.4 dropped np.trapz; ultralytics.utils.metrics still calls it
+    np.trapz = np.trapezoid
+
 # Ensure repository root is on sys.path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK_ROOT = REPO_ROOT / "benchmakring_transmission_line_defect_model"
@@ -212,25 +215,53 @@ def load_huggingface_rtdetr(model_id: str, checkpoint_path: Path, device: torch.
                 checkpoint = checkpoint[key]
                 break
 
-    state_dict: Dict[str, torch.Tensor] = {}
-    for key, value in checkpoint.items():
-        curr = key
-        if curr.startswith(("class_embed.", "bbox_embed.")):
-            curr = f"model.decoder.{curr}"
-        curr = curr.replace("model.encoder.encoder.", "model.encoder.aifi.").replace(".self_attn.out_proj.", ".self_attn.o_proj.")
-        if curr.startswith(("model.encoder.aifi.", "model.decoder.layers.")):
-            curr = re.sub(r"(?<!\.mlp)\.fc1\.", ".mlp.fc1.", curr)
-            curr = re.sub(r"(?<!\.mlp)\.fc2\.", ".mlp.fc2.", curr)
-        if curr in state_dict:
-            continue
-        state_dict[curr] = value
-
     config = RTDetrConfig.from_pretrained(model_id)
     config.num_labels = len(CLASS_NAMES)
     config.id2label = CLASS_NAMES
     config.label2id = {name: idx for idx, name in CLASS_NAMES.items()}
     processor = RTDetrImageProcessor.from_pretrained(model_id)
     model = RTDetrForObjectDetection(config)
+    target_keys = set(model.state_dict().keys())
+    # Different transformers versions use different internal names for the same
+    # weights (model.encoder.encoder vs model.encoder.aifi, self_attn.out_proj vs
+    # o_proj, bare fc1/fc2 vs mlp.fc1/fc2). Detect which side needs which and
+    # remap in whichever direction the checkpoint and the installed version disagree.
+    checkpoint_uses_aifi = any(".aifi." in k for k in checkpoint)
+    model_uses_aifi = any(".aifi." in k for k in target_keys)
+
+    def to_old_naming(k: str) -> str:
+        k = k.replace("model.encoder.aifi.", "model.encoder.encoder.").replace(".self_attn.o_proj.", ".self_attn.out_proj.")
+        k = re.sub(r"\.mlp\.fc1\.", ".fc1.", k)
+        k = re.sub(r"\.mlp\.fc2\.", ".fc2.", k)
+        return k
+
+    def to_new_naming(k: str) -> str:
+        k = k.replace("model.encoder.encoder.", "model.encoder.aifi.").replace(".self_attn.out_proj.", ".self_attn.o_proj.")
+        if k.startswith(("model.encoder.aifi.", "model.decoder.layers.")):
+            k = re.sub(r"(?<!\.mlp)\.fc1\.", ".mlp.fc1.", k)
+            k = re.sub(r"(?<!\.mlp)\.fc2\.", ".mlp.fc2.", k)
+        return k
+
+    state_dict: Dict[str, torch.Tensor] = {}
+    for key, value in checkpoint.items():
+        curr = key
+        if checkpoint_uses_aifi and not model_uses_aifi:
+            curr = to_old_naming(curr)
+        elif not checkpoint_uses_aifi and model_uses_aifi:
+            curr = to_new_naming(curr)
+        state_dict[curr] = value
+        # class_embed/bbox_embed are tied between the top-level detection head and
+        # model.decoder's copy of the same parameters; checkpoints only carry one
+        # of the two paths, so register the other path too when the model expects it.
+        if curr.startswith(("class_embed.", "bbox_embed.")):
+            alt = f"model.decoder.{curr}"
+            if alt in target_keys:
+                state_dict[alt] = value
+        elif curr.startswith(("model.decoder.class_embed.", "model.decoder.bbox_embed.")):
+            alt = curr[len("model.decoder."):]
+            if alt in target_keys:
+                state_dict[alt] = value
+
     model.load_state_dict(state_dict, strict=True)
     model.to(device).eval()
     del checkpoint, state_dict
@@ -254,14 +285,19 @@ def evaluate_rtdetr_checkpoint(
 
     model, processor = load_huggingface_rtdetr(model_id, checkpoint_path, device)
 
-    # Profile GFLOPS
+    # Profile GFLOPS on a throwaway copy: thop.profile() attaches forward hooks
+    # that it does not reliably remove, which breaks later forward passes on
+    # the same instance (e.g. "'Linear' object has no attribute 'total_ops'").
     gflops = 0.0
     try:
+        import copy
         from thop import profile
         sample = torch.zeros((1, 3, imgsz, imgsz), device=device, dtype=next(model.parameters()).dtype)
+        profiling_model = copy.deepcopy(model)
         with torch.inference_mode():
-            macs, _ = profile(model, inputs=(sample,), verbose=False)
+            macs, _ = profile(profiling_model, inputs=(sample,), verbose=False)
         gflops = round(float(macs) * 2 / 1e9, 2)
+        del profiling_model
     except Exception:
         pass
 
@@ -505,6 +541,7 @@ def evaluate_yolo_checkpoint(
             device=device_str,
             plots=False,
             verbose=False,
+            workers=0,
         )
     finally:
         if temp_list_file and os.path.exists(temp_list_file):
