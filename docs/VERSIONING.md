@@ -31,10 +31,10 @@ names, not content hashes; each build writes a `labels_sha256` / build log as it
 |---|---|---|
 | `v6p5_v2` … `v6p5_v4` | notebooks `v6p5-16..18` | 6-class v3 with SAM-tightened boxes; v4 adds `person` |
 | `v6p5_v5` | notebook `v6p5-19` | 7 classes, insulator filled — base of `v5_orig` / `n_v5` |
-| `v6p5_v6` | `scripts/build_v6.py` | foreign_object reviewed (`data/label_audit/fo_review_v6`) |
-| `v6p5_v7` | `scripts/build_v7.py` | automatic box fixes from teacher (no measurable effect) |
-| `v6p5_v8` | `scripts/build_v8.py` | rule L: −170 train images near-duplicating val; rule M: `val_clean_v8` fixes |
-| `v6p5_v9` | `scripts/build_v9.py` | rule N: cluster-aware `test_fo` split (145 img / 150 FO boxes); see `artifacts/build_v9.log` |
+| `v6p5_v6` | `scripts/build_v6.py` (removed; see git history) | foreign_object reviewed (`data/label_audit/fo_review_v6`) |
+| `v6p5_v7` | `scripts/build_v7.py` (removed; see git history) | automatic box fixes from teacher (no measurable effect) |
+| `v6p5_v8` | `scripts/build_v8.py` (removed; see git history) | rule L: −170 train images near-duplicating val; rule M: `val_clean_v8` fixes |
+| `v6p5_v9` | `scripts/build_v9.py` (removed; see git history) | rule N: cluster-aware `test_fo` split (145 img / 150 FO boxes); see `artifacts/build_v9.log` |
 
 Rule: a model may only be scored on a split it has not seen. v5/v6/v8-trained models have seen
 `test_fo`; models trained before v8 must be scored on `val_clean_v8` minus `leaked_val.txt`.

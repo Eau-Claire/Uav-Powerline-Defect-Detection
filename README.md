@@ -130,7 +130,6 @@ defense/                                defense evidence: runs, evaluations, abl
 docs/paper_capstone/                    capstone paper (LaTeX)
 state/                                  resumable pipeline state
 data/README.md                          local data contract; bulk data is ignored
-deployment/modal/                       Modal API and local IP-camera bridge
 docs/                                   data sources, versioning, migration notes, and journals
 ```
 
@@ -202,39 +201,12 @@ Never commit `.env`, API keys, downloaded datasets, or model weights.
 
 ## Deployment
 
-Deployment code is optional and separated from the reusable research package.
-
-- [`deployment/modal/`](deployment/modal/README.md): working Modal inference API, upload UI, and local iPhone/IP-camera MJPEG bridge.
-- **UAV-PMS (MF04) production model:** YOLO26m `seed85_curated_yolo26m` on Modal (Tesla T4) behind the RabbitMQ `ai-bridge`; code, tests and results live in the separate `uavpms-server` repository (checked out under `deployment/modal/uavpms-server/`).
-
-The Modal runtime exposes `POST /detect` and `GET /health`. Its local bridge samples frames from a LAN camera and sends individual images to Modal; it does not upload the full video stream.
-
-```bash
-cd deployment/modal
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-bash scripts/fetch_model.sh
-python run_demo.py
-```
-
-Read the deployment README before invoking cloud inference; it documents authentication, cost behavior, tests, and shutdown.
+The UAV-PMS (MF04) production model is YOLO26m `seed85_curated_yolo26m` on Modal (Tesla T4). Its inference server lives in the separate `uavpms-server` repository (checked out locally under `deployment/modal/uavpms-server/`).
 
 ## Verification
 
-Core tests:
-
 ```bash
 pytest -q
-```
-
-Modal runtime tests without cloud inference:
-
-```bash
-cd deployment/modal
-python -m unittest -v test_app.py test_local_web.py test_run_demo.py
-node --check static/app.js
-node --test test_stream.cjs
 ```
 
 ## Data and reporting policy
