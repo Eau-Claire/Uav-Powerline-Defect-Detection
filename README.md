@@ -123,19 +123,18 @@ src/yolov11sdi/                         reusable Python package
 scripts/                                pipeline, build, audit, train, evaluation, and export CLIs
 configs/                                canonical pipeline and experiment configuration
 tests/                                  unit, integrity, split, and offline smoke tests
-notebooks/                              current ordered pipeline notebooks
-legacy/notebooks/                       preserved V6.1–V6.5 experiment history
 benchmakring_transmission_line_defect_model/
                                         controlled benchmark and Finding Nemo work
-artifacts/                              compact manifests, reports, reviews, and paper evidence
+artifacts/                              curation change log and leakage audit
+defense/                                defense evidence: runs, evaluations, ablations, deployed model
+docs/paper_capstone/                    capstone paper (LaTeX)
 state/                                  resumable pipeline state
 data/README.md                          local data contract; bulk data is ignored
-deployment/pi3/                         Raspberry Pi runtime and alert client
 deployment/modal/                       Modal API and local IP-camera bridge
 docs/                                   data sources, versioning, migration notes, and journals
 ```
 
-`legacy/` is intentionally retained. It is part of the reproducibility record and documents how dataset, annotation, and training decisions evolved.
+Older experiment history (V6.x notebooks, legacy results) was removed from this branch; it remains in git history.
 
 ### Source-code map
 
@@ -188,7 +187,6 @@ python scripts/run_stage.py compose
 python scripts/verify_artifacts.py
 ```
 
-Current notebooks live in `notebooks/`. Historical notebooks are indexed by [`legacy/notebooks/INDEX.csv`](legacy/notebooks/INDEX.csv).
 
 ## Camber
 
@@ -206,7 +204,6 @@ Never commit `.env`, API keys, downloaded datasets, or model weights.
 
 Deployment code is optional and separated from the reusable research package.
 
-- [`deployment/pi3/`](deployment/pi3/README.md): Raspberry Pi ONNX runtime, alert delivery, packaging, and device setup.
 - [`deployment/modal/`](deployment/modal/README.md): working Modal inference API, upload UI, and local iPhone/IP-camera MJPEG bridge.
 - **UAV-PMS (MF04) production model:** YOLO26m `seed85_curated_yolo26m` on Modal (Tesla T4) behind the RabbitMQ `ai-bridge`; code, tests and results live in the separate `uavpms-server` repository (checked out under `deployment/modal/uavpms-server/`).
 
@@ -270,6 +267,5 @@ node --test test_stream.cjs
 - Finding Nemo V5 is the primary test for the paper (provenance disclosed, MEAN_5 as defect metric); `test_main_v1` goes to the appendix.
 - Deployed MF04 model: `seed85_curated_yolo26m`, evaluated on the Finding Nemo cross-labelled test (F1 0.855, macro-F1 0.796).
 - Experiments V7.1/V7.2 (extra foreign_object data) and imgsz 960 did not pass the validation gate; seed85 @640 stays deployed.
-- Multi-seed benchmark (seeds 42/36/85, six architectures, raw/curated) on V5 and v1 is pending: RT-DETR-R101 seeds 36/85 are being retrained in FP32 with a 2,000-step warm-up (`legacy/seeds/seed{36,85}-r101-warmup.ipynb`).
+- Multi-seed benchmark (seeds 36/42/85, six architectures, raw/curated) on Operational V5: [`defense_1_2_multiseed_results`](benchmakring_transmission_line_defect_model/results/defense_1_2_multiseed_results/seeds_summary.csv).
 - Open: confirm the dataset name FOTL/EFOD_Drone vs FOLT-Drone against Gao et al. 2025 (this README and the paper disagree).
-- `legacy/` remains preserved as research history.
