@@ -13,9 +13,9 @@ Thư mục gốc: `benchmakring_transmission_line_defect_model/data/`.
 
 | Tên | Thư mục | Ảnh | Box | Nguồn gốc | Vai trò |
 |---|---|---|---|---|---|
-| Raw train | `finding_nemo_raw` | 18.334 | 25.807 | Gộp 6 nguồn | Train baseline |
+| Raw train | `data/finding_nemo_raw_6cls` | 18.334 | 25.807 | Gộp 6 nguồn | Train baseline |
 | Curated train | `finding_nemo_human_reviewed_6cls/train` | 17.903 | 25.811 | 8 rule curation + cross-label + human review (2.607 accept / 231 reject / 11 unsure) | Train |
-| Val gốc | `finding_nemo_raw/val` | 2.272 | 2.903 | | Lịch sử |
+| Val gốc | `data/finding_nemo_raw_6cls/val` | 2.272 | 2.903 | | Lịch sử |
 | `val_clean` (benchmark) | `curated_combined/labels/val_clean` | 2.271 | 2.863 | Val gốc + review 86 box foreign_object (57 giữ, 27 bỏ, 1 ảnh bỏ, 1 thêm), log: `data/label_audit/review_decisions.csv` | Ablation trong paper |
 | `val_clean` (Finding Nemo) | `finding_nemo_human_reviewed_6cls/val` | 2.271 | 3.204 | `val_clean` + 341 box cross-label (YOLO26m curated seed 42 + Roboflow), **chỉ box người chọn accept**; không xóa box nào | Chọn checkpoint model deploy |
 | Test gốc | `v6p2e_frozen_test` | 2.012 (1.962 duy nhất) | | Có 50 dòng ảnh trùng | **Không dùng** |
