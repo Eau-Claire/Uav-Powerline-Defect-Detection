@@ -92,3 +92,4 @@ artifacts/camber_downloads/*
 # but never commit downloaded checkpoints and generated reports.
 /camber/artifacts/
 /camber/inventory.csv
+.serena/
