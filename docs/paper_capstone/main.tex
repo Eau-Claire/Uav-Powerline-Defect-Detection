@@ -1,0 +1,614 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=6.5in,textheight=9in,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\graphicspath{{figures/}{./}}
+\newcommand{\safegraphic}[2][]{\IfFileExists{#2}{\includegraphics[#1]{#2}}{\IfFileExists{figures/#2}{\includegraphics[#1]{figures/#2}}{\fbox{\parbox[c][2cm][c]{0.24\linewidth}{\centering\footnotesize Figure asset unavailable}}}}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{xcolor}
+\definecolor{rawgrey}{RGB}{154,163,173}
+\definecolor{curblue}{RGB}{31,95,168}
+\definecolor{lossred}{RGB}{220,60,61}
+\definecolor{valblue}{RGB}{127,178,214}
+\definecolor{testnavy}{RGB}{46,63,85}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{hyperref}
+
+\newcommand{\shorttitle}{A Data-Centric Benchmark for Power-Line Defect Detection}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\shorttitle}
+\fancyhead[R]{A PREPRINT}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{A Data-Centric Benchmark for Multi-Class Power-Line Defect Detection:\\
+Dataset Integration, Annotation Curation, and UAV Model Evaluation}
+
+% The parbox keeps the whole author block inside the text width and wraps it.
+\author{%
+  \parbox{0.96\linewidth}{\centering
+    Chau Minh Hoang Pham$^{1}$, \ An Nhat Nguyen$^{1}$, \ Khanh Quoc Nguyen$^{1}$,\\
+    Quoc Anh Tran$^{1}$, \ Tri Minh Pham$^{1}$ \ and \ Duc Minh Ngoc Dang$^{1}$\\[8pt]
+    {\small $^{1}$AiTA Lab, Faculty of Information Technology, FPT University,
+    Ho Chi Minh City, Vietnam}\\[4pt]
+    {\small\ttfamily phamhoangminhchau1973@gmail.com, \ an3439201@gmail.com,\\
+    khanhnqse19@gmail.com, \ quoctase181995@fpt.edu.vn, \\ tripm14@fpt.edu.vn, \ ducdnm2@fe.edu.vn}%
+  }%
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+
+\begin{abstract}
+Unmanned aerial vehicles (UAVs) support power-line inspection, but fragmented datasets and inconsistent annotations complicate detector development and evaluation. We present a versioned benchmark with 22,618 original dataset entries, a unified six-class taxonomy, and eight training-data curation rules followed by human-adjudicated cross-labelling. We compare twelve saved Raw and Curated checkpoints from six YOLO and RT-DETR configurations at seed 42 on a shared, model-assisted operational V5 reference (1,871 images). Curated checkpoints score higher on both aggregate AP metrics for all six configurations, but defect-only mean AP improves for four and declines for two. Curated YOLO26m leads this comparison at $\operatorname{mAP}_{50}=0.8284$, $\operatorname{mAP}_{50-95}=0.4780$, and defect-only mean AP$_{50}=0.7999$. On the separate Full V5 reference, a seed-42 YOLO26m comparison finds +2.46 percentage points in $\operatorname{mAP}_{50}$ for Full Curated versus Raw, while random removal yields $-0.27$ points. An original-label sensitivity check preserves the mAP$_{50}$ and defect-only rankings among the six curated checkpoints, and a same-image comparison shows that healthy-insulator AP is sensitive to reference revisions. These results are descriptive: validation annotations and checkpoint-selection procedures differ, and V5 is not an independent annotation audit. Code is available at \url{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Data-Centric AI, Object Detection, Power-Line Inspection,
+Unmanned Aerial Vehicles, Dataset Curation, YOLO, RT-DETR
+
+\section{Introduction}
+\label{sec:introduction}
+
+UAVs provide a scalable and safer approach to inspecting power-transmission infrastructure, reducing reliance on hazardous manual patrols~\cite{yuan2023identification}. Aerial imagery supports automated detection of grid hazards, including broken insulators, flashover damage, ruptured conductor strands, and entangled foreign objects. Although object detection has progressed from early one-stage architectures~\cite{redmon2016you} to modern YOLO models~\cite{jocheryolo112024,jocher2026ultralytics} and real-time Transformer-based detectors~\cite{zhao2024detrs}, predictive performance remains sensitive to the quality of training and evaluation annotations~\cite{sambasivan2021everyone}.
+
+Two data-related challenges motivate this work. First, existing power-line datasets frequently target individual components or defect types and adopt inconsistent annotation taxonomies~\cite{yuan2023identification,wu2025lightweight,zhanginsufaultnet,gao2025yolov11}. Second, missing instances, inaccurate bounding boxes, and incorrect class assignments can introduce misleading supervision and distort evaluation metrics~\cite{bar2023novel,murrugarra2022can}. Consequently, improving detector architectures alone does not resolve the underlying inconsistency of the data used to train and assess them.
+
+To address these challenges, this study establishes a versioned data-centric benchmark for six-category power-line detection. The workflow harmonizes heterogeneous sources, audits annotation inconsistencies through an eight-rule protocol, and supplements the resulting training annotations through human-adjudicated cross-labelling. Six detector configurations are examined across successive dataset versions, with particular attention to the distinction between healthy-component detection and defect detection. The study additionally examines how revisions to evaluation annotations affect the performance of fixed checkpoints.
+
+The principal contributions are as follows:
+\begin{itemize}
+    \item \textbf{Unified and versioned benchmark:} A harmonized six-class collection with documented internal source contributions, partition statistics, and annotation-version lineage.
+    \item \textbf{Systematic annotation curation:} An integrated eight-rule workflow combining model-assisted auditing, semantic filtering, human review, and segmentation-assisted refinement, followed by a separately documented cross-labelling stage.
+    \item \textbf{Cross-architecture and reference-sensitive evaluation:} Descriptive comparisons across six detector configurations, complemented by defect-specific metrics, exploratory module-level ablation, and paired annotation-version analysis.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related-work} reviews related work; Sections~\ref{sec:methodology} and~\ref{sec:dataset} describe the curation workflow and dataset lineage; Section~\ref{sec:experiments} presents the experimental setup and results; Section~\ref{sec:analysis} examines module-level and qualitative results; Sections~\ref{sec:challenges} and~\ref{sec:implementation} discuss limitations and implementation; and Section~\ref{sec:conclusion} concludes the study.
+
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Power-Line Inspection Datasets}
+\label{subsec:datasets}
+Computer-vision research for electrical grids typically relies on datasets that target
+specific assets or defects. CPLID~\cite{tao2020cplid},
+IDID~\cite{lewis2021idid}, and InsuFault-Net~\cite{zhanginsufaultnet} focus on
+insulator defects, while FOTL-Drone~\cite{gao2025yolov11} targets foreign objects.
+Broader datasets such as InsPLAD~\cite{vieira2023insplad} and
+TTPLA~\cite{abdelfattah2020ttpla} cover various transmission components. These
+datasets differ in class definitions, annotation protocols, and imaging conditions, so
+combining them into one multi-class benchmark requires systematic harmonization and
+deduplication.
+
+\subsection{Real-Time Object Detectors}
+\label{subsec:detectors}
+Real-time visual inspection relies heavily on one-stage detectors. The YOLO
+family~\cite{redmon2016you} remains dominant, with YOLO11~\cite{jocheryolo112024} and
+the NMS-free YOLO26~\cite{jocher2026ultralytics} introducing improved loss
+formulations and architectural efficiency. End-to-end Transformer detectors such as
+RT-DETR~\cite{zhao2024detrs} replace NMS post-processing with direct query
+predictions. Domain-specific variants~\cite{houreal,zhang2026tl} improve local defect
+feature extraction, but cross-study comparisons are often confounded by inconsistent
+data splits and hardware.
+
+\subsection{Data-Centric AI and Annotation Quality}
+\label{subsec:data-centric}
+Data-centric AI treats systematic dataset refinement as a core complement to
+model-centric optimization~\cite{sambasivan2021everyone}. In object detection, missing
+targets, imprecise boxes, and label swaps introduce misleading training signals that
+degrade detector reliability~\cite{hussain2026quality,ma2022effect}
+(Fig.~\ref{fig:main_figure}). Prior work has explored isolated techniques such as
+label-error identification via loss inspection~\cite{schubert2024identifying} and
+standalone bounding-box refinement~\cite{bar2023novel}, usually as single-step
+operations. UAV inspection instead benefits from an integrated, multi-stage workflow
+that combines model auditing, semantic filtering, human verification, and geometric
+refinement.
+
+\subsection{Research Gaps and Positioning}
+\label{subsec:gaps}
+Existing work motivates a unified treatment of three interrelated challenges: inconsistent taxonomies across power-line datasets, annotation noise in domain-specific detection, and the sensitivity of cross-architecture comparisons to evaluation data quality. Rather than introducing a new detector architecture, this study focuses on an integrated data-curation and benchmarking methodology. Its distinguishing feature is the explicit separation of training-data refinement from evaluation-reference revision, allowing observed detector differences to be interpreted alongside the provenance of the annotations used to measure them.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\begin{figure}[t]
+    \centering
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \safegraphic[width=\linewidth]{bird_nest.jpeg}
+        \par\small (a) Bird nest
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \safegraphic[width=\linewidth]{broken_strand.png}
+        \par\small (b) Broken strand
+    \end{minipage}
+    \caption{Examples of annotation noise in the raw integrated dataset. Green boxes denote original annotations; red boxes denote model predictions. Disagreement flags potential annotation inconsistencies for inspection, rather than verified defect boundaries.}
+    \label{fig:main_figure}
+\end{figure}
+
+\subsection{Data-Centric Workflow}
+\label{subsec:system-overview}
+
+Rather than changing architectures or tuning hyperparameters, the workflow comprises five stages (Fig.~\ref{fig:workflow}):
+\begin{enumerate}
+    \item \textbf{Multi-Source Ingestion and Schema Mapping}: Annotations from heterogeneous
+    datasets in Pascal VOC XML, COCO JSON, and YOLO text formats are converted to
+    normalized YOLO coordinates $[c, x_c, y_c, w, h]$ and mapped to the unified
+    six-class taxonomy.
+    \item \textbf{Perceptual-Hash Deduplication}: Perceptual hashes flag potential near-duplicates ($d_H \leq 4$); exact-hash and later cross-split audits are reported separately. Near-duplicate flags do not establish leakage.
+    \item \textbf{Geometric Annotation Validation}: Boxes are checked for valid
+    coordinates, positive area, and plausible dimensions; boxes extending beyond the
+    image or with extreme aspect ratios ($w/h > 100$) are flagged for review.
+    \item \textbf{Eight-Rule Quality Curation}: Model-assisted label auditing,
+    cross-model and synthetic filtering, human review, and SAM~2.1-assisted box
+    refinement are applied to the training partition, followed by human-adjudicated cross-labelling. Separate validation and test annotation revisions are documented below.
+    \item \textbf{Versioned Benchmarking}: Raw and curated training sets are used to
+    train six detector configurations; fixed checkpoints are compared on the common versioned operational test.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \safegraphic[width=\linewidth]{mermaid-diagram-2026-11-25-215725.png}
+  \caption{Data-centric workflow.}
+  \label{fig:workflow}
+\end{figure}
+
+\subsection{Eight-Rule Annotation Auditing and Curation Framework}
+\label{subsec:curation}
+The curation protocol comprises eight rules organized into four complementary modules. A YOLO11n judge model assists auditing; predictions are evidence for inspection rather than ground truth. The judge achieves mAP$_{50}$ of 0.7564 on the development-stage validation reference. Table~\ref{tab:rules} reports realized training-set changes, not candidate counts from earlier builds.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Realized changes in the eight-rule training build. Boxes on removed images are included in the removal counts; Rule C distinguishes 619 boxes on excluded images from 125 deletions on retained images. No additions were recorded in this intermediate build.}
+\label{tab:rules}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{clrrr}
+\toprule
+Module & Rule & Images removed & Boxes removed & Boxes edited\\
+\midrule
+I & A: Flip correction & 0 & 0 & 182\\
+I & B: Bird-nest screening & 0 & 0 & 0\\
+I & F: Tiny boxes & 0 & 0 & 0\\
+II & C: Person filtering & 100 & 619+125 & 0\\
+II & D: Synthetic filtering & 239 & 1687 & 0\\
+III & E: Quarantine & 92 & 108 & 0\\
+III & G: Review & 0 & 64 & 0\\
+IV & H: SAM refinement & 0 & 0 & 1141\\
+\midrule
+Total & & 431 & 2603 & 1323\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Module I: Model-assisted audit.} Rule A corrects horizontally inverted bird-nest annotations (182 boxes). Rule B flags potentially missing bird-nest annotations by comparing judge predictions with existing labels, and Rule F targets tiny boxes; neither produced a recorded change in the intermediate build, so their isolated contributions remain unestablished.
+
+\paragraph{Module II: Cross-model and synthetic filtering.} Synthetic composites are identified through the generation-pipeline filename prefixes (\texttt{v65\_syn}); person-paste composites are distinguished by \texttt{\_syn\_person\_}. Rule C removes 100 person-paste images and 125 foreign-object boxes from retained images. Rule D removes 239 synthetic foreign-object images under the audit-model fitting criterion. This model-based criterion does not establish that every rejected example is erroneous.
+
+\paragraph{Module III: Quarantine and review.} Rule E excludes 92 images with unsupported or ambiguous labels and Rule G removes 64 further foreign-object boxes on retained images. Counts in Table~\ref{tab:rules} are reconciled without double-counting overlapping decisions.
+
+\paragraph{Module IV: Segmentation-assisted refinement.} SAM~2.1-b~\cite{ravi2024sam2} is prompted with original boxes. An insulator proposal is applied when $0.50\leq\operatorname{IoU}(B_{\mathrm{GT}},B_{\mathrm{SAM}})<0.85$ and the proposed box is contained within the original box with 2\% slack. The realized build applies 1,141 insulator refinements and no foreign-object refinements. Contact sheets were inspected, but individual acceptance records are unavailable; geometric containment is not proof of annotation correctness.
+
+\subsection{Training-set accounting}
+Of the 2,603 removed boxes, 2,414 (92.74\%) lie on the 431 excluded images and 189 are foreign-object boxes deleted from retained images, taking the intermediate training set from 18,334 images and 25,807 boxes to 17,903 and 23,204. All 1,941 removed healthy-insulator boxes belonged to excluded synthetic images.
+
+\subsection{Human-adjudicated cross-labelling}
+A separate cross-labelling stage then adds 2,607 accepted boxes (2,354 insulator, 188 broken insulator, 5 flashover, 50 bird nest, 6 foreign object, 4 broken strand), giving a final curated training set of 17,903 images and 25,811 boxes. The 50 bird-nest additions belong to this stage, not to Rule B, and the records establish no direct link to the earlier Rule B candidates.
+
+\subsection{Human review and annotation reliability}
+The training cross-labelling record reports 2,865 proposals: 2,607 accepted, 231 rejected, 11 unsure and 16 unreviewed, an acceptance rate of 91.5\% among the 2,849 reviewed proposals, including those marked unsure. These are decision frequencies, not estimates of annotation accuracy: reviewer identities, reviewer count, agreement measurements and review durations are not recoverable, so no inter-reviewer agreement statistic is claimed. The workflow was applied separately to validation copies, whose roles are distinguished in Section~\ref{sec:dataset}.
+
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Sources and Unified Taxonomy}
+\label{subsec:taxonomy}
+The integrated collection uses the six classes \texttt{insulator}, \texttt{insulator\_broken}, \texttt{insulator\_flashover}, \texttt{bird\_nest}, \texttt{foreign\_object}, and \texttt{broken\_strand}. Candidate source datasets cited in the original integration documentation include Zheng \textit{et al.}~\cite{zheng2022insulator}, IDID~\cite{lewis2021idid}, CPLID~\cite{tao2020cplid}, VPMBGI~\cite{benelmostafavpmbgi}, InsuFault-Net~\cite{zhanginsufaultnet}, and FOTL-Drone~\cite{gao2025yolov11}. The surviving manifests do not map these collections completely onto the internal source tags, and additional bird-nest, power-equipment and synthetic sources are present, so we report the verified internal provenance rather than an exclusive six-source composition.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Integrated source-tag contributions (images). Test v1 denotes the filtered original-label reference \texttt{test\_main\_v1}, not original source dataset sizes.}
+\label{tab:sources}
+\begin{tabular}{lrrrr}
+\toprule
+Source tag & Raw train & Curated train & Raw val & Test v1\\
+\midrule
+\texttt{cxs\_birdnest} & 4638 & 4638 & 631 & 65\\
+\texttt{fotl} & 544 & 543 & 65 & 161\\
+\texttt{peid\_yw} & 126 & 122 & 16 & 26\\
+\texttt{ptlai} & 2908 & 2908 & 371 & 673\\
+\texttt{v5:cable} & 1553 & 1473 & 207 & 82\\
+\texttt{v5:tl} & 6760 & 6755 & 871 & 771\\
+\texttt{v6.5\_other} & 531 & 529 & 28 & 0\\
+Synthetic FO & 400 & 161 & 0 & 0\\
+Synthetic person & 100 & 0 & 0 & 0\\
+\texttt{vpmbgi} & 774 & 774 & 83 & 153\\
+\midrule
+Total & 18334 & 17903 & 2272 & 1931\\
+\bottomrule
+\end{tabular}
+\end{table}
+Source and class are strongly associated: non-synthetic healthy-insulator labels concentrate in \texttt{ptlai}, flashover in \texttt{v5:tl}, bird nests in \texttt{cxs\_birdnest} and broken strands in \texttt{v5:cable}. The tag counts are not the sizes of the original public datasets; per-source counts, label mappings and redistribution licenses require further verification.
+
+\subsection{Distribution and Splitting}
+\label{subsec:data-split}
+
+
+The original integrated collection contains 18,334 training, 2,272 validation
+and 2,012 test entries (22,618 entries in total). Raw validation contains 2,903 boxes; the intermediate validation copy contains 2,863 boxes on 2,271 images. Later annotation and deduplication audits produce
+distinct dataset versions. Table~\ref{tab:data-distribution} describes the
+final comparison, not the intermediate eight-rule Curated set. The final curated
+validation set has 2,271 images and 3,204 boxes, including 341 human-accepted
+additions to \texttt{val\_clean} (2,863 boxes).
+
+\begin{table}[htbp]
+\centering
+\caption{Final dataset comparison: class-wise image and box counts.
+Test V5 denotes the operational minimum-side-8-pixel subset.}
+\label{tab:data-distribution}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Class} & \textbf{Raw Train} & \textbf{Cur. Train} & \textbf{Finding Nemo Val} & \textbf{Test V5}\\
+ & \textbf{Img (Box)} & \textbf{Img (Box)} & \textbf{Img (Box)} & \textbf{Img (Box)}\\
+\midrule
+\texttt{insulator} & 2,993 (8,665) & 4,970 (9,078) & 625 (1,087) & 817 (1,130)\\
+\texttt{insulator\_broken} & 5,125 (6,236) & 5,150 (6,424) & 658 (810) & 657 (804)\\
+\texttt{insulator\_flashover} & 1,081 (1,249) & 1,081 (1,253) & 140 (163) & 109 (124)\\
+\texttt{bird\_nest} & 5,469 (6,136) & 5,448 (6,160) & 717 (830) & 164 (172)\\
+\texttt{foreign\_object} & 1,372 (1,491) & 916 (961) & 49 (62) & 103 (111)\\
+\texttt{broken\_strand} & 1,929 (2,030) & 1,844 (1,935) & 248 (252) & 116 (126)\\
+\midrule
+\textbf{Unique images (boxes)} & 18,334 (25,807) & 17,903 (25,811) & 2,271 (3,204) & 1,871 (2,467)\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Class-wise image counts are non-additive because images may contain multiple
+classes or no annotated target. Relative to raw training, curation removes 35.5\% of foreign-object and 4.7\% of broken-strand boxes, while cross-labelling adds 4.8\% more healthy-insulator boxes.
+
+
+\subsection{Evaluation reference lineage}
+\label{subsec:operational-annotation}
+The original test contains 2,012 entries (1,962 unique images) and 2,673 boxes. Removing 50 duplicates and 31 person-as-foreign-object images yields \texttt{test\_main\_v1} (1,931 images, 2,562 boxes), a filtered original-label reference rather than an untouched copy. Development results on \texttt{val\_clean} are not independent, as it shares all 2,271 images with the checkpoint-selection partition.
+
+A targeted broken-strand review of 75 selected error cases judged 71 to be incorrect ground-truth boxes, three model errors and one wrong class; this selected sample does not estimate the dataset-wide error rate. Thirty boxes were replaced and eight removed, giving test v3 (2,554 boxes). Four curated YOLO checkpoints then produced 272 consensus insulator proposals, of which 215 passed a mean-confidence threshold of 0.50, giving full V5 (2,769 boxes). The published audit does not record an individual human accept/reject decision for each addition. Although 185 proposals overlap previously human-accepted cross-label boxes at IoU $\geq 0.5$, overlap does not establish acceptance of each new box.
+
+The operational V5 subset drops 60 images holding a box with a side below eight pixels at 640-pixel resolution, leaving 1,871 images and 2,467 boxes including 214 of the 215 additions; the same images serve operational v3 and V5. Because four of the evaluated checkpoints proposed those additions, V5 is a model-assisted reference, not an independent ground truth.
+
+
+Four references are therefore used, and every reported result names the one it was measured on: operational V5 (1,871 images, 2,467 boxes) is the primary detector benchmark; \texttt{test\_main\_v1} (1,931 / 2,562, original labels) is the robustness check; full V5 (1,931 / 2,769) is used for separate matched-checkpoint and curation-ablation analyses; and \texttt{val\_clean} (2,271 / 2,863) is a development set, not a test set.
+
+\section{Experimental Setup and Results}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+The primary comparison examines seed-42 checkpoints across the six detector configurations. YOLO runs use 640-pixel inputs, a 50-epoch budget, AdamW, initial learning rate $10^{-3}$, cosine decay to a final factor of 0.01, three warm-up epochs, weight decay $5\times10^{-4}$, AMP and nominal batch size 64 for accumulation. Physical batches are normally 16 (nano) and 8 (medium). The seed-42 RT-DETR runs use a separate PekingU/Hugging Face pipeline; exact batch and accumulation settings are not recoverable from the available artifacts. The curated R101 history contains at most 48 recorded epochs.
+
+Recorded RTX 4060 Laptop runs used Python 3.12.2, PyTorch 2.14.1+cu126 and Ultralytics 8.4.172, as printed in the run logs. Seeds 36/85 YOLO runs used Tesla T4, Python 3.13.16 and PyTorch 2.11.0+cu130; the seed-36 raw YOLO11m resume used an RTX 4050 Laptop, Python 3.13.12 and PyTorch 2.6.0+cu124 with batch 4. The later RT-DETR runs use a different implementation and training protocol. These are recorded environment strings, not a single environment common to all experiments; driver versions and the complete historical environments are unavailable.
+
+\subsection{Evaluation Metrics}
+
+\paragraph{Detection metrics.} Precision ($P$), recall ($R$), and F1-score are computed
+from true positives (TP), false positives (FP), and false negatives (FN):
+\begin{equation}
+    P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad F_1=2\,\frac{P\,R}{P+R}.
+\end{equation}
+Mean average precision over $C=6$ classes at IoU threshold $\tau$ is
+\begin{equation}
+    \operatorname{mAP}_{\tau}=\frac{1}{C}\sum_{c=1}^{C}\operatorname{AP}_{c,\tau}.
+\end{equation}
+We report $\operatorname{mAP}_{50}$ and $\operatorname{mAP}_{50-95}$, the latter
+averaging AP over IoU thresholds from 0.50 to 0.95 in steps of 0.05. We also report MEAN\_5, the arithmetic mean of AP$_{50}$ across the five defect classes, excluding healthy \texttt{insulator}. Precision, Recall and F1 describe the evaluator's operating point.
+
+\paragraph{Operating point and checkpoint selection.} Both inference paths use class-aware one-to-one IoU matching and the same 101-point AP routine. YOLO uses letterbox preprocessing and NMS at IoU 0.7 (up to 300 detections); RT-DETR uses resize preprocessing and up to 300 queries without NMS. Precision and recall are macro-averaged at the confidence maximizing the smoothed class-mean F1 curve on the evaluated set, and reported F1 is their harmonic mean. These are test-optimized descriptive metrics, not validation-calibrated deployment estimates.
+
+Raw checkpoints use recorded \texttt{best.pt} artifacts. Final curated checkpoints use manually selected epochs: 50 for YOLO11n, 45 for the other YOLO variants and 15 for RT-DETR. No common documented validation-only selection criterion exists for these curated checkpoints; test evaluation preceded the recorded validation evaluation. Raw and curated training also used different validation annotation versions (2,903 versus 3,204 boxes). Thus the comparisons are descriptive, not controlled estimates of the isolated training intervention.
+
+\subsection{Computational Efficiency}
+\label{subsec:computational-results}
+Timing protocols differ by family and are therefore not a controlled speed ranking. YOLO timing covers prediction and NMS on a preallocated GPU tensor (50 warm-up, 300 timed iterations); RT-DETR timing covers forward passes on real images at batch size two without warm-up. On an RTX 4060 Laptop, raw YOLO26m reached 63.6 FPS and the development-stage curated YOLO26m 61.4 FPS in the same session, while the final curated YOLO26m was timed only later (59.2 FPS); raw RT-DETR-R101 reached 18.2 FPS under its own protocol. No onboard UAV benchmark was conducted. On Modal T4, processing 640-pixel images took 43 ms at p95, excluding queue wait and network time. A separate historical 30-minute test of the former bridge processed 2,933 requests with zero errors. Neither measurement establishes end-to-end latency or reliability for the current application.
+
+\subsection{Raw versus Curated Training}
+\label{subsec:performance-results}
+
+
+The operational V5 test (1,871 images, 2,467 boxes) is the primary reference for the twelve fixed seed-42 checkpoints in Table~\ref{tab:final-benchmark}. The curated training set contains 25,811 boxes after cross-labelling, rather than the intermediate 23,204-box set. Both arms use the same evaluation reference, but historical validation annotations and checkpoint-selection procedures differ. The table therefore describes differences between saved checkpoints; it does not isolate the effect of curation. The matched Full V5 results are reported separately in Section~\ref{subsec:seed-variability}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Raw and Curated seed-42 checkpoints on Operational V5 (1,871 images, 2,467 boxes). Bold marks the highest value in each metric column.}
+\label{tab:final-benchmark}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Train & Model & $P$ & $R$ & $F_1$ & mAP$_{50}$ & mAP$_{50-95}$ & MEAN\_5\\
+\midrule
+Raw & YOLO11n & 0.8138 & 0.6601 & 0.7289 & 0.7234 & 0.3983 & 0.7104 \\
+Raw & YOLO11m & 0.8037 & 0.7283 & 0.7641 & 0.7715 & 0.4281 & 0.7678 \\
+Raw & YOLO26n & 0.8198 & 0.7132 & 0.7628 & 0.7704 & 0.4274 & 0.7667 \\
+Raw & YOLO26m & 0.8576 & 0.7357 & 0.7920 & 0.7943 & 0.4463 & 0.7935 \\
+Raw & RT-DETR-R50 & 0.8454 & 0.7316 & 0.7844 & 0.7403 & 0.4075 & 0.7359 \\
+Raw & RT-DETR-R101 & \textbf{0.9056} & 0.4686 & 0.6176 & 0.7433 & 0.3987 & 0.7441 \\
+Curated & YOLO11n & 0.7912 & 0.6844 & 0.7340 & 0.7551 & 0.4277 & 0.7141 \\
+Curated & YOLO11m & 0.8054 & 0.7364 & 0.7694 & 0.7875 & 0.4464 & 0.7506 \\
+Curated & YOLO26n & 0.8193 & 0.7443 & 0.7800 & 0.7915 & 0.4465 & 0.7585 \\
+Curated & YOLO26m & 0.8584 & 0.7673 & 0.8103 & \textbf{0.8284} & \textbf{0.4780} & \textbf{0.7999} \\
+Curated & RT-DETR-R50 & 0.8339 & 0.7699 & 0.8006 & 0.7972 & 0.4408 & 0.7702 \\
+Curated & RT-DETR-R101 & 0.8665 & \textbf{0.7766} & \textbf{0.8191} & 0.8079 & 0.4606 & 0.7790 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+On Operational V5, mAP$_{50}$ and mAP$_{50-95}$ are higher for all six curated checkpoints. Curated YOLO26m leads both aggregate AP metrics (0.8284 and 0.4780) and MEAN\_5 (0.7999). Compared with Raw YOLO26m, the differences are +3.41, +3.17, and +0.64 percentage points, respectively. Curated RT-DETR-R101 records the highest recall (0.7766) and $F_1$ (0.8191); Raw RT-DETR-R101 records the highest precision (0.9056) at the reported operating point. MEAN\_5 increases for YOLO11n, YOLO26m, and both RT-DETR models, and decreases for YOLO11m and YOLO26n. The run-level source for the seed-42 rows is \href{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection/blob/defense_1.1/benchmakring_transmission_line_defect_model/results/defense_1_1_final_test/seeds_runs.csv}{the seed-run CSV}.
+
+\subsubsection{Per-Class Analysis}
+\label{subsec:per-class-analysis}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-class AP$_{50}$ for all twelve seed-42 checkpoints on the operational V5 test (1,871 images, 2,467 boxes). Bold marks the highest value in each class. Curated cells are shaded by their change against the Raw row above: blue a gain, red a loss, with intensity saturating at $\pm 8$ percentage points.}
+\label{tab:per-class-ap50}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Train} & \textbf{Insulator} & \shortstack{\textbf{Insulator}\\\textbf{broken}} & \shortstack{\textbf{Insulator}\\\textbf{flashover}} & \shortstack{\textbf{Bird}\\\textbf{nest}} & \shortstack{\textbf{Foreign}\\\textbf{object}} & \shortstack{\textbf{Broken}\\\textbf{strand}} \\
+\midrule
+YOLO11n & Raw & 0.7885 & 0.7673 & 0.6160 & 0.8465 & 0.6535 & 0.6687 \\
+YOLO11n & Curated & \cellcolor{curblue!75}0.9598 & \cellcolor{lossred!15}0.7557 & \cellcolor{lossred!38}0.5785 & \cellcolor{curblue!42}0.8885 & \cellcolor{curblue!34}0.6868 & \cellcolor{lossred!12}0.6611 \\
+\addlinespace[2pt]
+YOLO11m & Raw & 0.7903 & 0.8248 & 0.7106 & 0.8887 & 0.7107 & 0.7041 \\
+YOLO11m & Curated & \cellcolor{curblue!75}\textbf{0.9720} & \cellcolor{lossred!25}0.8019 & \cellcolor{lossred!55}0.6534 & \cellcolor{curblue!8}0.8917 & \cellcolor{lossred!17}0.6974 & \cellcolor{curblue!9}0.7088 \\
+\addlinespace[2pt]
+YOLO26n & Raw & 0.7886 & 0.8115 & 0.6651 & 0.9153 & 0.7194 & 0.7224 \\
+YOLO26n & Curated & \cellcolor{curblue!75}0.9567 & \cellcolor{lossred!11}0.8052 & \cellcolor{lossred!29}0.6375 & \cellcolor{lossred!42}0.8731 & \cellcolor{curblue!31}\textbf{0.7486} & \cellcolor{curblue!10}0.7282 \\
+\addlinespace[2pt]
+YOLO26m & Raw & 0.7986 & \textbf{0.8532} & 0.7562 & 0.9110 & 0.6993 & \textbf{0.7477} \\
+YOLO26m & Curated & \cellcolor{curblue!75}0.9713 & \cellcolor{lossred!23}0.8324 & \cellcolor{curblue!6}\textbf{0.7569} & \cellcolor{curblue!24}\textbf{0.9330} & \cellcolor{curblue!38}0.7370 & \cellcolor{lossred!12}0.7402 \\
+\addlinespace[2pt]
+RT-DETR-R50 & Raw & 0.7619 & 0.7843 & 0.6515 & 0.9036 & 0.6775 & 0.6628 \\
+RT-DETR-R50 & Curated & \cellcolor{curblue!75}0.9319 & \cellcolor{curblue!32}0.8148 & \cellcolor{curblue!34}0.6851 & 0.9036 & \cellcolor{curblue!44}0.7222 & \cellcolor{curblue!60}0.7254 \\
+\addlinespace[2pt]
+RT-DETR-R101 & Raw & 0.7392 & 0.7715 & 0.6541 & 0.8669 & 0.7378 & 0.6903 \\
+RT-DETR-R101 & Curated & \cellcolor{curblue!75}0.9523 & \cellcolor{curblue!55}0.8288 & \cellcolor{curblue!57}0.7135 & \cellcolor{curblue!56}0.9247 & \cellcolor{lossred!25}0.7154 & \cellcolor{curblue!24}0.7125 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To examine whether aggregate improvements translate into actionable defect detection, Table~\ref{tab:per-class-ap50} disaggregates AP$_{50}$ across the six categories.
+
+Across the six detectors, mean AP$_{50}$ changes are +17.95 percentage points for healthy insulators but only +0.44 for broken insulators, $-0.48$ for flashover, +1.38 for bird nests, +1.82 for foreign objects and +1.34 for broken strands. The healthy-insulator gain, ranging from 16.81 to 21.31 points, may be influenced by the model-assisted test reference, so defect-only MEAN\_5 is the more informative figure. For YOLO26m, foreign-object AP$_{50}$ rises from 0.6993 to 0.7370 and bird-nest AP$_{50}$ from 0.9110 to 0.9330, while broken-insulator AP$_{50}$ falls from 0.8532 to 0.8324 and broken strand by 0.75 points. Arithmetically, healthy insulators account for about 84.4\% of the YOLO26m aggregate gain; this is a decomposition, not a causal attribution.
+
+
+The healthy-insulator gain is uniform across all six detectors, whereas defect-class changes vary in sign by architecture: RT-DETR-R101 improves four of the five defect classes by more than two points, while all four YOLO checkpoints lose AP$_{50}$ on broken insulators and, except YOLO26m, on flashover.
+
+
+The same pattern holds under the stricter localization criterion: averaged over the six detectors, healthy-insulator AP$_{50-95}$ rises by 16.44 points while the five defect classes move between $-0.66$ and $+1.71$. Flashover remains the hardest class, with AP$_{50-95}$ below 0.28 for every checkpoint.
+
+\subsection{Robustness Check on an Original-Label Reference}
+\label{subsec:original-label}
+The operational V5 reference is model-assisted: four of the evaluated curated checkpoints proposed its 215 added insulator boxes. Scores measured on it may therefore favour the curated condition. As a sensitivity check using original labels, the same six curated checkpoints are evaluated on \texttt{test\_main\_v1} (1,931 images, 2,562 boxes), which retains the original annotations and which no model modified.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The six final curated seed-42 checkpoints measured on the original-label reference \texttt{test\_main\_v1} and on the operational V5 reference. The two references share most but not all images (1,931 versus 1,871), so $\Delta$ describes the combined effect of the annotation revision and the minimum-side filter, not a strictly paired difference.}
+\label{tab:v1}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccc}
+\toprule
+Model & \texttt{test\_main\_v1} & Operational V5 & $\Delta$ (pp)\\
+ & \multicolumn{2}{c}{mAP$_{50}$ / mAP$_{50-95}$ / MEAN\_5} & same order\\
+\midrule
+YOLO11n & 0.7072/0.3823/0.6988 & 0.7551/0.4277/0.7141 & +4.79/+4.54/+1.53\\
+YOLO11m & 0.7431/0.4039/0.7309 & 0.7875/0.4464/0.7506 & +4.44/+4.25/+1.97\\
+YOLO26n & 0.7435/0.4012/0.7392 & 0.7915/0.4465/0.7585 & +4.80/+4.53/+1.93\\
+YOLO26m & 0.7806/0.4296/0.7779 & 0.8284/0.4780/0.7999 & +4.78/+4.84/+2.20\\
+RT-DETR-R50 & 0.7499/0.3991/0.7472 & 0.7972/0.4408/0.7702 & +4.73/+4.17/+2.30\\
+RT-DETR-R101 & 0.7714/0.4198/0.7705 & 0.8079/0.4606/0.7790 & +3.65/+4.08/+0.85\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The mAP$_{50}$ and MEAN\_5 rankings are preserved across these two references; some mAP$_{50-95}$ ranks change. YOLO26m remains first on all three metrics. Operational V5 scores are higher by an average of 4.53 percentage points in mAP$_{50}$ (range 3.65--4.80) and 1.80 points in MEAN\_5 (range 0.85--2.30). These differences reflect both annotation revisions and the minimum-side filter; the table alone cannot separate their contributions. No Raw checkpoint is included on \texttt{test\_main\_v1}, so it cannot test the Raw--Curated contrast on original labels.
+
+\subsection{Paired Annotation-Version Sensitivity}
+\begin{table}[htbp]
+\centering\small
+\caption{Operational v3 to V5 change on the same images and six fixed curated checkpoints (historical paired evaluation).}
+\label{tab:reference-sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcrrr}
+\toprule
+Model & Proposer & $\Delta$AP$_{50}$ insulator & $\Delta$mAP$_{50}$ & $\Delta$MEAN\_5\\
+\midrule
+YOLO11n & Yes & 0.1762 & 0.0294 & 0\\
+YOLO11m & Yes & 0.1486 & 0.0247 & 0\\
+YOLO26n & Yes & 0.1685 & 0.0281 & 0\\
+YOLO26m & Yes & 0.1633 & 0.0272 & 0\\
+RT-DETR-R50 & No & 0.1728 & 0.0288 & 0\\
+RT-DETR-R101 & No & 0.1660 & 0.0277 & 0\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+The paired comparison isolates the change in evaluation reference for fixed images and checkpoints; all defect AP values and rankings are unchanged. The non-proposing RT-DETR checkpoints also gain on healthy insulators. This does not establish annotation independence or rule out an advantage for the curated condition.
+
+\subsection{Training trajectories and seed variability}
+\label{subsec:seed-variability}
+In seven of eight seed-42 YOLO runs the best validation epoch falls in the last ten, improving mAP$_{50-95}$ by 0.0011 to 0.0072 over that span, while the seed-42 RT-DETR runs peak at epochs 7--14 and then decline by 0.016--0.036. A fixed epoch budget is therefore not evidence of convergence.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Descriptive variability of best validation mAP$_{50-95}$ across seeds 36, 42 and 85. Each condition uses its own validation reference; this is not a paired test comparison.}
+\begin{tabular}{lcc}
+\toprule
+Model & Raw mean $\pm$ SD & Curated mean $\pm$ SD\\
+\midrule
+YOLO11n & 0.4099 $\pm$ 0.0034 & 0.4309 $\pm$ 0.0036\\
+YOLO11m & 0.4306 $\pm$ 0.0140 & 0.4621 $\pm$ 0.0045\\
+YOLO26n & 0.4254 $\pm$ 0.0022 & 0.4451 $\pm$ 0.0031\\
+YOLO26m & 0.4516 $\pm$ 0.0037 & 0.4750 $\pm$ 0.0040\\
+\bottomrule
+\end{tabular}
+\end{table}
+The seed-36 Raw YOLO11m resume changes hardware and batch size, and RT-DETR training implementations differ across seeds. The validation spreads therefore do not measure seed variation alone.
+
+\paragraph{Matched results on Full V5.} A separate common-evaluator protocol (\texttt{cbb3584206}) evaluated checkpoints on Full V5 (1,931 images, 2,769 boxes). Comparable YOLO groups use seeds 36, 42 and 85; comparable RT-DETR groups use 36 and 85. For YOLO26m, Raw to Curated mAP$_{50}$ is $79.80\pm0.36\%$ to $81.74\pm0.82\%$, and mAP$_{50-95}$ is $43.80\pm0.57\%$ to $46.21\pm0.50\%$ (mean $\pm$ sample SD, $n=3$ per condition). These descriptive results do not establish statistical significance and are not pooled with the operational seed-42 benchmark or the development validation figures.
+
+\paragraph{Deployment checkpoint.} The deployed server-side model is \texttt{seed85\_curated\_yolo26m}. In its separate evaluation on Operational V5 it achieved mAP$_{50}$ 0.8253, mAP$_{50-95}$ 0.4757 and MEAN\_5 0.7954. These measurements are not the seed-42 scores or an application-level acceptance test.
+
+\section{Ablation and Qualitative Analysis}
+\label{sec:analysis}
+
+
+\subsection{Ablation Protocol}
+\label{subsec:ablation}
+
+The exploratory YOLO26m ablation examines four curation modules.
+Cumulative configurations (C1--C3) use I, I+II and I+II+III; leave-one-out
+configurations (L1--L3) retain Module IV and omit Module I, II or III respectively.
+In the separate ablation build, Rule B recorded 597 unreviewed candidates and no additions; this candidate count is not a statistic of the intermediate main curated build. Training uses seed 42. The available full-V5 test table is distinct from
+the final minimum-side-8-pixel detector comparison.
+
+\subsection{Quantitative Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Exploratory YOLO26m module ablation on Full V5 (1,931 images, 2,769 boxes), seed 42. These historical configurations are distinct from the matched controls in Table~\ref{tab:controlled-ablation}.}
+\label{tab:ablation-overall}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrr}
+\toprule
+Run & Modules retained & $P$ & $R$ & mAP$_{50}$ & mAP$_{50-95}$\\
+\midrule
+C1 & I & 0.8456 & 0.7372 & 0.7898 & 0.4333\\
+C2 & I, II & 0.8441 & 0.7344 & 0.7926 & 0.4321\\
+C3 & I, II, III & 0.8425 & 0.7451 & 0.7914 & 0.4312\\
+L1 & II, III, IV & 0.8546 & 0.7161 & 0.7896 & 0.4105\\
+L2 & I, III, IV & 0.8510 & 0.7357 & 0.7935 & 0.4231\\
+L3 & I, II, IV & 0.8656 & 0.7169 & 0.7967 & 0.4141\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The six historical configurations span 0.71 percentage points of mAP$_{50}$ (0.7896--0.7967). The cumulative runs span 0.28 points and the leave-one-out runs span 0.71 points. The comparisons use different module combinations without a common full-module control, so the differences do not establish the contribution or ranking of individual modules.
+
+\subsection{Matched curation controls on Full V5}
+\label{subsec:controlled-ablation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{YOLO26m seed-42 curation controls on Full V5. The epoch-45 row is a checkpoint-sensitivity check, not a separate training seed.}
+\label{tab:controlled-ablation}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & $F_1$ (\%) & mAP$_{50}$ (\%) & mAP$_{50-95}$ (\%) & $\Delta$mAP$_{50}$ (pp)\\
+\midrule
+Raw & 79.21 & 79.78 & 44.12 & 0.00\\
+Random removal & 79.25 & 79.51 & 43.53 & $-0.27$\\
+Removal-only & 79.36 & 80.07 & 44.20 & $+0.29$\\
+Eight-rule & 79.67 & 80.55 & 44.15 & $+0.77$\\
+Full Curated & 80.78 & 82.24 & 46.45 & $+2.46$\\
+Full Curated (epoch 45) & 80.60 & 82.30 & 46.63 & $+2.52$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to Raw, random removal scores 0.27 points lower on mAP$_{50}$, removal-only scores 0.29 points higher, and Full Curated scores 2.46 points higher. Full Curated also gains 2.33 points in mAP$_{50-95}$. These comparisons concern the tested configurations at one seed. In particular, the design does not establish the effect of correction alone or of an individual module.
+
+\subsection{Interpretation Caveats}
+
+An earlier development ablation on \texttt{val\_clean} (2,271 images, 2,863 boxes) reports mAP$_{50}$ of 0.835 for I+II, 0.829 without II, 0.824 without III and 0.805 without I. It shares all 2,271 images with the checkpoint-selection partition, and the I+II reference lacks two modules. Those development scores should not be pooled with Full V5. A matched full-module versus no-IV comparison and multi-seed replication of the curation controls are separate open experiments.
+
+\subsection{Qualitative Results}
+\label{subsec:qualitative-results}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tabular}{@{}ccc@{}}
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{insulator_and_broken.jpg} &
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{flashover.jpg} &
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{strand.jpg} \\
+        (a) Insulator damage &
+        (b) Flashover damage &
+        \shortstack{(c) Broken\\conductor strand} \\[4pt]
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{fo.jpg} &
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{fo_plant.jpg} &
+        \safegraphic[width=0.27\linewidth,height=0.17\linewidth,keepaspectratio]{bird_nest_defect.jpg} \\
+        \shortstack{(d) Suspended\\foreign object} &
+        \shortstack{(e) Vegetation-\\related object} &
+        (f) Bird nest
+    \end{tabular}
+    \caption{Illustrative predictions of a curated YOLO26m checkpoint from the development stage for each defect category. These images precede the final cross-labelled checkpoints in Table~\ref{tab:final-benchmark}.}
+    \label{fig:qualitative_samples}
+\end{figure}
+
+Fig.~\ref{fig:qualitative_samples} shows development-stage curated YOLO26m predictions across different object scales, appearances and backgrounds. The examples are illustrative only; detection reliability is assessed in Table~\ref{tab:final-benchmark}.
+
+\section{Practical Implications and Limitations}
+\label{sec:challenges}
+
+\subsection{Defect-specific performance and deployment}
+The operational results separate aggregate detection accuracy from performance on actionable defects: aggregate AP is higher for all six pairs of seed-42 checkpoints, but defect-only mean AP is higher for four and lower for two. YOLO26m leads on both, making it a candidate for deployment evaluation rather than a demonstrated winner on embedded hardware. Small and elongated targets stay sensitive to coordinate errors, and the minimum-side filter narrows the population the operational benchmark represents; whether it discards informative examples remains untested. Because throughput was measured with different timing scopes per family, a common real-image protocol with onboard measurements is needed to establish accuracy--latency trade-offs.
+
+\subsection{Dataset provenance and generalization}
+Exact-hash checks found no cross-split duplicates, while dHash distance at most four flagged 53 test and 80 validation images as near training images. In a separate seed-85 endpoint analysis on the 1,931-image cross-labelled version, excluding those 53 images moves F1 from 0.855 to 0.853 and foreign-object F1 from 0.765 to 0.719; this is distinct from the operational V5 benchmark and does not establish causal leakage. Field evaluation, verified source mappings and license verification remain necessary.
+
+\subsection{Experimental controls and annotation reliability}
+The seed-42 comparison is limited by differing validation annotation versions and test-optimized operating points. The curated checkpoints are manually selected epochs, whereas comparable later Full V5 groups use their recorded validation-selection rules. The observed spreads do not isolate training stochasticity. The published V5 audit lacks per-box human accept/reject records for the 215 consensus additions. Also, the original-label sensitivity check does not include Raw checkpoints, so it cannot estimate the Raw--Curated contrast on that reference.
+
+The matched controls include random removal and removal-only, but neither isolates correction alone. A correction-only run, a low-cost geometric-cleaning baseline, and replication across seeds are needed to distinguish the contributions of label corrections, sample selection, and dataset size. The available records do not support a quantitative estimate of reviewer effort or inter-reviewer agreement.
+
+\section{Implementation Details}
+\label{sec:implementation}
+
+\begin{itemize}
+  \item \textbf{Language and frameworks}: Python and PyTorch environments as documented in Section~\ref{sec:experiments}; Ultralytics 8.4.172
+  for YOLO11 and YOLO26.
+  \item \textbf{Transformer detectors}: RT-DETR-R50 and RT-DETR-R101 initialized from
+  COCO-pretrained weights.
+  \item \textbf{Annotation tooling}: YOLO11n judge model for auditing, a COCO-pretrained
+  detector for person screening, SAM~2.1 for box refinement, and visual contact sheets
+  for human review.
+  \item \textbf{Deduplication}: pHash/dHash with Hamming distance $d_H \leq 4$.
+  \item \textbf{Hardware}: RTX 4060 Laptop, RTX 4050 Laptop and Tesla T4 in distinct run groups.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+We presented a versioned six-class power-line benchmark and an eight-rule data-curation workflow followed by human-adjudicated cross-labelling. On the shared operational V5 reference, all six curated seed-42 checkpoints score higher on the aggregate AP metrics, but defect-only MEAN\_5 increases in four comparisons and decreases in two. Curated YOLO26m leads this comparison at mAP$_{50}$ 0.8284, mAP$_{50-95}$ 0.4780 and MEAN\_5 0.7999. The separate Full V5 curation-control experiment finds a 2.46-point improvement in mAP$_{50}$ for Full Curated versus Raw at seed 42.
+
+The original-label and same-image reference comparisons show why the dataset version and the distinction between healthy-component and defect detection matter. The results describe the evaluated checkpoints and references; they do not establish an isolated causal effect of curation, independent annotation validity, or measured onboard performance. Future work includes common validation-only checkpoint selection, a fixed validation-based operating point, correction-only and low-cost cleaning controls, source-held-out evaluation, and independent annotation review.
+
+\bibliographystyle{unsrt}
+\bibliography{file}
+
+\end{document}
