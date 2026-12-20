@@ -38,7 +38,7 @@ names, not content hashes; each build writes a `labels_sha256` / build log as it
 
 Rule: a model may only be scored on a split it has not seen. v5/v6/v8-trained models have seen
 `test_fo`; models trained before v8 must be scored on `val_clean_v8` minus `leaked_val.txt`.
-Datasets live on Camber (`datasets/v6p5_v*`); package with `scripts/package_dataset.py` (sha256 recorded).
+Datasets live on Camber (`datasets/v6p5_v*`) (packaging script removed; see git history).
 
 ## 3. Experiment ID (human readable, in config)
 
