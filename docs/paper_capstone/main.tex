@@ -58,7 +58,7 @@ Dataset Integration, Annotation Curation, and UAV Model Evaluation}
 
 
 \begin{abstract}
-Unmanned aerial vehicles (UAVs) support power-line inspection, but fragmented datasets and inconsistent annotations complicate detector development and evaluation. We present a versioned benchmark with 22,618 original dataset entries, a unified six-class taxonomy, and eight training-data curation rules followed by human-adjudicated cross-labelling. We compare twelve saved Raw and Curated checkpoints from six YOLO and RT-DETR configurations at seed 42 on a shared, model-assisted operational V5 reference (1,871 images). Curated checkpoints score higher on both aggregate AP metrics for all six configurations, but defect-only mean AP improves for four and declines for two. Curated YOLO26m leads this comparison at $\operatorname{mAP}_{50}=0.8284$, $\operatorname{mAP}_{50-95}=0.4780$, and defect-only mean AP$_{50}=0.7999$. Over three seeds, curated YOLO26m reaches $\operatorname{mAP}_{50}=0.8220\pm0.0087$ on Operational V5 and $0.8174\pm0.0082$ on Full V5, and curation raises mean mAP$_{50}$ for all six configurations on both references. On the separate Full V5 reference, a seed-42 YOLO26m comparison finds +2.46 percentage points in $\operatorname{mAP}_{50}$ for Full Curated versus Raw, while random removal yields $-0.27$ points. An original-label sensitivity check preserves the mAP$_{50}$ and defect-only rankings among the six curated checkpoints, and a same-image comparison shows that healthy-insulator AP is sensitive to reference revisions. These results are descriptive: validation annotations and checkpoint-selection procedures differ, and V5 is not an independent annotation audit. Code is available at \url{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection}.
+Unmanned aerial vehicles (UAVs) support power-line inspection, but fragmented datasets and inconsistent annotations complicate detector development and evaluation. We present a versioned benchmark with 22,618 original dataset entries, a unified six-class taxonomy, and eight training-data curation rules followed by human-adjudicated cross-labelling. We compare twelve saved Raw and Curated checkpoints from six YOLO and RT-DETR configurations at seed 42 on a shared, model-assisted operational V5 reference (1,871 images). Curated checkpoints score higher on both aggregate AP metrics for all six configurations, but defect-only mean AP improves for four and declines for two. Curated YOLO26m leads this comparison at $\operatorname{mAP}_{50}=0.8284$, $\operatorname{mAP}_{50-95}=0.4780$, and defect-only mean AP$_{50}=0.7999$. Over three seeds, curated YOLO26m reaches $\operatorname{mAP}_{50}=0.8220\pm0.0087$ on Operational V5, and curation raises mean mAP$_{50}$ for all six configurations. On the separate Full V5 reference, a seed-42 YOLO26m comparison finds +2.46 percentage points in $\operatorname{mAP}_{50}$ for Full Curated versus Raw, while random removal yields $-0.27$ points. An original-label sensitivity check preserves the mAP$_{50}$ and defect-only rankings among the six curated checkpoints, and a same-image comparison shows that healthy-insulator AP is sensitive to reference revisions. These results are descriptive: validation annotations and checkpoint-selection procedures differ, and V5 is not an independent annotation audit. Code is available at \url{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection}.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Data-Centric AI, Object Detection, Power-Line Inspection,
@@ -367,7 +367,7 @@ On Operational V5, mAP$_{50}$ and mAP$_{50-95}$ are higher for all six curated c
 
 \subsection{Multi-Seed Results}
 \label{subsec:multiseed}
-Each checkpoint was evaluated on both test references contained in the Finding Nemo test-audit bundle (\texttt{finding\_nemo\_test\_audit\_v5\_bundle}): Operational V5 and Full V5. All models were trained on the Finding Nemo training bundle (17,903 images, 25,811 boxes) with seeds 36, 42 and 85. Table~\ref{tab:multiseed-op} reports the Operational V5 results and Table~\ref{tab:multiseed-full} the Full V5 results, both as mean $\pm$ sample standard deviation over the three seeds. The checkpoint-selection caveats of the seed-42 runs also apply here.
+Each checkpoint was evaluated on Operational V5 from the Finding Nemo test-audit bundle (\texttt{finding\_nemo\_test\_audit\_v5\_bundle}). All models were trained on the Finding Nemo training bundle (17,903 images, 25,811 boxes) with seeds 36, 42 and 85. Table~\ref{tab:multiseed-op} reports the results as mean $\pm$ sample standard deviation over the three seeds. The checkpoint-selection caveats of the seed-42 runs also apply here.
 
 \begin{table}[htbp]
 \centering\small
@@ -403,39 +403,6 @@ Curated & RT-DETR-R101 & 0.7999 $\pm$ 0.0166 & 0.7847 $\pm$ 0.0210 & 0.4360 $\pm
 
 On Operational V5, mean mAP$_{50}$ is higher for all six curated configurations, by +1.55 (YOLO11n) to +5.43 (RT-DETR-R101) percentage points, and mean mAP$_{50-95}$ is higher for all six. Curated YOLO26m leads mAP$_{50}$ ($0.8220 \pm 0.0087$), mAP$_{50-95}$ ($0.4737 \pm 0.0056$) and $F_1$ ($0.8003 \pm 0.0098$). Defect-only MEAN\_5 increases for YOLO11m (+0.30), RT-DETR-R50 (+1.64) and RT-DETR-R101 (+2.86), and decreases for YOLO11n ($-1.51$), YOLO26n ($-0.46$) and YOLO26m ($-0.31$). Averaged over three seeds, the aggregate gain is therefore again dominated by healthy insulators, and the seed-42 MEAN\_5 gain of YOLO26m is not preserved. Curation also reduces the cross-seed $F_1$ spread of RT-DETR-R101 from 0.0847 to 0.0166.
 
-\begin{table}[htbp]
-\centering\small
-\caption{Three-seed results on Full V5 (1,931 images, 2,769 boxes), mean $\pm$ SD, as reported in the conference submission. The per-run result files are stored in \texttt{stash://bunpmc/projects/finding\_seed/defense\_1\_2\_multiseed\_results} and are not mirrored in the repository.}
-\label{tab:multiseed-full}
-\setlength{\tabcolsep}{3pt}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llccccc}
-\toprule
-Train & Model & $P$ & $R$ & $F_1$ & mAP$_{50}$ & mAP$_{50-95}$\\
-\midrule
-Raw & YOLO11n & 0.8187 $\pm$ 0.0165 & 0.6667 $\pm$ 0.0117 & 0.7349 $\pm$ 0.0116 & 0.7321 $\pm$ 0.0096 & 0.3978 $\pm$ 0.0057\\
-Curated & YOLO11n & 0.8027 $\pm$ 0.0127 & 0.6732 $\pm$ 0.0107 & 0.7322 $\pm$ 0.0082 & 0.7401 $\pm$ 0.0092 & 0.4105 $\pm$ 0.0038\\
-\midrule
-Raw & YOLO11m & 0.8149 $\pm$ 0.0132 & 0.7018 $\pm$ 0.0247 & 0.7539 $\pm$ 0.0133 & 0.7591 $\pm$ 0.0191 & 0.4111 $\pm$ 0.0160\\
-Curated & YOLO11m & 0.8178 $\pm$ 0.0165 & 0.7349 $\pm$ 0.0040 & 0.7741 $\pm$ 0.0065 & 0.7865 $\pm$ 0.0029 & 0.4403 $\pm$ 0.0040\\
-\midrule
-Raw & YOLO26n & 0.8376 $\pm$ 0.0172 & 0.6931 $\pm$ 0.0160 & 0.7583 $\pm$ 0.0032 & 0.7662 $\pm$ 0.0023 & 0.4146 $\pm$ 0.0041\\
-Curated & YOLO26n & 0.8184 $\pm$ 0.0110 & 0.7230 $\pm$ 0.0117 & 0.7677 $\pm$ 0.0064 & 0.7831 $\pm$ 0.0024 & 0.4347 $\pm$ 0.0014\\
-\midrule
-Raw & YOLO26m & 0.8557 $\pm$ 0.0056 & 0.7366 $\pm$ 0.0030 & 0.7917 $\pm$ 0.0021 & 0.7980 $\pm$ 0.0036 & 0.4380 $\pm$ 0.0057\\
-Curated & YOLO26m & 0.8397 $\pm$ 0.0193 & 0.7600 $\pm$ 0.0087 & \textbf{0.7978 $\pm$ 0.0097} & \textbf{0.8174 $\pm$ 0.0082} & \textbf{0.4621 $\pm$ 0.0050}\\
-\midrule
-Raw & RT-DETR-R50 & 0.8350 $\pm$ 0.0144 & 0.7114 $\pm$ 0.0205 & 0.7682 $\pm$ 0.0180 & 0.7359 $\pm$ 0.0149 & 0.3868 $\pm$ 0.0160\\
-Curated & RT-DETR-R50 & 0.8506 $\pm$ 0.0190 & 0.7475 $\pm$ 0.0153 & 0.7955 $\pm$ 0.0061 & 0.7740 $\pm$ 0.0171 & 0.4220 $\pm$ 0.0075\\
-\midrule
-Raw & RT-DETR-R101 & 0.8606 $\pm$ 0.0411 & 0.6182 $\pm$ 0.1357 & 0.7109 $\pm$ 0.0855 & 0.7263 $\pm$ 0.0145 & 0.3895 $\pm$ 0.0049\\
-Curated & RT-DETR-R101 & 0.8475 $\pm$ 0.0164 & 0.7467 $\pm$ 0.0170 & 0.7939 $\pm$ 0.0164 & 0.7765 $\pm$ 0.0218 & 0.4242 $\pm$ 0.0201\\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-On Full V5, mean mAP$_{50}$ and mAP$_{50-95}$ are likewise higher for all six curated configurations, with mAP$_{50}$ gains from +0.80 (YOLO11n) to +5.02 (RT-DETR-R101) percentage points; curated YOLO26m again leads ($0.8174 \pm 0.0082$ mAP$_{50}$, $0.4621 \pm 0.0050$ mAP$_{50-95}$). Scores on Full V5 are slightly lower than on Operational V5 because Full V5 retains the 60 images with sub-eight-pixel boxes. Both references contain the 215 model-assisted insulator additions, so the caveats of Section~\ref{subsec:operational-annotation} apply to both tables.
 
 \subsubsection{Per-Class Analysis}
 \label{subsec:per-class-analysis}
@@ -552,7 +519,7 @@ YOLO26m & 0.4516 $\pm$ 0.0037 & 0.4750 $\pm$ 0.0040\\
 \end{table}
 The seed-36 Raw YOLO11m resume changes hardware and batch size, and RT-DETR training implementations differ across seeds. The validation spreads therefore do not measure seed variation alone.
 
-\paragraph{Test-set multi-seed results.} The three-seed test results on Operational V5 and Full V5 are given in Tables~\ref{tab:multiseed-op} and~\ref{tab:multiseed-full}. They are descriptive and do not establish statistical significance.
+\paragraph{Test-set multi-seed results.} The three-seed test results on Operational V5 are given in Table~\ref{tab:multiseed-op}. They are descriptive and do not establish statistical significance.
 
 \paragraph{Deployment checkpoint.} The deployed server-side model is \texttt{seed85\_curated\_yolo26m}. In its separate evaluation on Operational V5 it achieved mAP$_{50}$ 0.8253, mAP$_{50-95}$ 0.4757 and MEAN\_5 0.7954. These measurements are not the seed-42 scores or an application-level acceptance test.
 
@@ -676,7 +643,7 @@ The matched controls include random removal and removal-only, but neither isolat
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
-We presented a versioned six-class power-line benchmark and an eight-rule data-curation workflow followed by human-adjudicated cross-labelling. On the shared operational V5 reference, all six curated seed-42 checkpoints score higher on the aggregate AP metrics, but defect-only MEAN\_5 increases in four comparisons and decreases in two. Curated YOLO26m leads this comparison at mAP$_{50}$ 0.8284, mAP$_{50-95}$ 0.4780 and MEAN\_5 0.7999. Over three seeds, curated YOLO26m reaches mAP$_{50}$ $0.8220\pm0.0087$ on Operational V5 and $0.8174\pm0.0082$ on Full V5; aggregate AP rises for all six configurations on both references, while three-seed MEAN\_5 rises for three configurations and falls for three. The separate Full V5 curation-control experiment finds a 2.46-point improvement in mAP$_{50}$ for Full Curated versus Raw at seed 42.
+We presented a versioned six-class power-line benchmark and an eight-rule data-curation workflow followed by human-adjudicated cross-labelling. On the shared operational V5 reference, all six curated seed-42 checkpoints score higher on the aggregate AP metrics, but defect-only MEAN\_5 increases in four comparisons and decreases in two. Curated YOLO26m leads this comparison at mAP$_{50}$ 0.8284, mAP$_{50-95}$ 0.4780 and MEAN\_5 0.7999. Over three seeds, curated YOLO26m reaches mAP$_{50}$ $0.8220\pm0.0087$ on Operational V5; aggregate AP rises for all six configurations, while three-seed MEAN\_5 rises for three configurations and falls for three. The separate Full V5 curation-control experiment finds a 2.46-point improvement in mAP$_{50}$ for Full Curated versus Raw at seed 42.
 
 The original-label and same-image reference comparisons show why the dataset version and the distinction between healthy-component and defect detection matter. The results describe the evaluated checkpoints and references; they do not establish an isolated causal effect of curation, independent annotation validity, or measured onboard performance. Future work includes common validation-only checkpoint selection, a fixed validation-based operating point, correction-only and low-cost cleaning controls, source-held-out evaluation, and independent annotation review.
 

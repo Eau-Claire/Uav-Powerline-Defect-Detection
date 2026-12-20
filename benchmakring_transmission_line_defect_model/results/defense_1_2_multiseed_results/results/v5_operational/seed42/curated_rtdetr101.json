@@ -1,0 +1,58 @@
+{
+  "run_key": "rtdetr101",
+  "model_key": "rtdetr101",
+  "checkpoint_path": "/kaggle/working/defense_1_2_multiseed/weights/seed42/curated_rtdetr101/best.pt",
+  "evaluation_split": "test",
+  "evaluation_dataset_yaml": "/kaggle/working/defense_1_2_multiseed/results/v5_operational/dataset_local.yaml",
+  "images_evaluated": 1871,
+  "accuracy": {
+    "precision": 0.8664,
+    "recall": 0.7766,
+    "f1_score": 0.819,
+    "mAP50": 0.8075,
+    "mAP50_95": 0.4599,
+    "MEAN_5_defect_ap50": 0.7789,
+    "per_class": {
+      "insulator": {
+        "ap50": 0.9506,
+        "ap50_95": 0.7642
+      },
+      "insulator_broken": {
+        "ap50": 0.8288,
+        "ap50_95": 0.4238
+      },
+      "insulator_flashover": {
+        "ap50": 0.713,
+        "ap50_95": 0.2488
+      },
+      "bird_nest": {
+        "ap50": 0.9247,
+        "ap50_95": 0.5116
+      },
+      "foreign_object": {
+        "ap50": 0.7155,
+        "ap50_95": 0.4825
+      },
+      "broken_strand": {
+        "ap50": 0.7126,
+        "ap50_95": 0.3288
+      }
+    }
+  },
+  "hardware": {
+    "parameters_m": 76.4,
+    "gflops": 260.61,
+    "latency_ms": 116.33,
+    "fps": 8.6,
+    "inference_peak_vram_mb": 1652.8
+  },
+  "evaluated_at": "2026-12-13 03:57:30",
+  "group": "seed42",
+  "run": "curated_rtdetr101",
+  "test_set": "v5_operational",
+  "checkpoint_origin": "stash://bunpmc/projects/finding_nemo/rtdetr_training/finding_nemo_human_reviewed_6cls_20261101/r101vd/checkpoints/epoch15.pt",
+  "checkpoint_sha256": "812b5d5694fe86fe3154d716ed69d237cbd67f32be3a93bfb7a6f4a20766e7c7",
+  "gpu": "Tesla T4",
+  "ultralytics": "8.4.172",
+  "torch": "2.11.0+cu130"
+}
