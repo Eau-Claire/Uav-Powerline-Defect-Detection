@@ -1,0 +1,7 @@
+{
+  "run_id": "s42_abl_removal_only_yolo26m",
+  "weight_sha256": "c97b6db3fa53358dbce479e3b95baacb07acf2e570e00ffd06aeb7c86f06312f",
+  "protocol_id": "cbb3584206",
+  "crosscheck_ok": true,
+  "finished_at": "2026-12-09 14:10:40"
+}

@@ -37,3 +37,11 @@ Ultralytics 8.4.172 + transformers 5.20.2, 640 px, conf 0.001, max det 300. This
   has misaligned formulas (e.g. yolo11n raw 0.7818 vs true 0.7321); do not use it.
 - Caveats: seed-42 RT-DETR raw checkpoint rule is unverified; curated yolo11n is below raw on mAP50 at seeds 36 and 85
   (−0.23, −0.12 pp) although mAP50-95 is higher.
+
+### Raw evaluator output (`results/unified_v5_full/raw/`)
+Downloaded from the stash path above: `summary_long.csv` (58 runs x 3 label sets: `v5_full`, `op_min8_v5`, `v1_original`,
+with per-class AP), `manifest.json`, `protocol.json`, `env.json`, per-run `metrics.json`. `predictions.npz` (≈200 MB) is
+gitignored. `scripts/collect_unified_eval.py` builds `main_3seed_<label_set>.csv` (Table-3 checkpoint picks) and
+`per_class_seed42_<label_set>.csv`.
+Note: on `v1_original` (original labels, same 1,931 images) Raw has higher mean mAP50 than Curated for 5 of 6 models;
+the Full/Operational V5 gain is driven mainly by the insulator class (215 model-proposed boxes).

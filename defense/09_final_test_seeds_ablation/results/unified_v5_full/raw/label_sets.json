@@ -1,0 +1,26 @@
+{
+  "v5_full": {
+    "dir": "test_main_v5_full_consensus_assisted",
+    "images": 1931,
+    "boxes": 2769,
+    "background": 124,
+    "role": "PRIMARY \u2014 Finding Nemo",
+    "labels_sha256": "1ec04a1398f6eec225db3c192eefecf9bee85f0eff6bd7bb734a56df0fc99705"
+  },
+  "v1_original": {
+    "dir": "test_main_v1",
+    "images": 1931,
+    "boxes": 2562,
+    "background": 145,
+    "role": "sensitivity \u2014 original human labels",
+    "labels_sha256": "b0d8b04a4c23291a20a112b833a3efaf959b49e2cf05210b8018a9750affc5e5"
+  },
+  "op_min8_v5": {
+    "dir": "test_operational_min8_v5_full_consensus_assisted",
+    "images": 1871,
+    "boxes": 2467,
+    "background": 124,
+    "role": "supplementary \u2014 operational subset",
+    "labels_sha256": "607ccacdbed7583274d2789e8db1f075bf6648d13188d0d5d5340ef382b490da"
+  }
+}

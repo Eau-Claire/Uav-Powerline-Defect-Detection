@@ -1,0 +1,30 @@
+{"event": "done", "run_id": "s42_fn_best_rtdetr101", "minutes": 4.5, "mAP50": 0.7962, "mAP50_95": 0.4389, "MEAN5": 0.7727, "note": "", "t": "2026-12-09 13:38:02"}
+{"event": "done", "run_id": "s85_raw_yolo26m", "minutes": 1.1, "mAP50": 0.7946, "mAP50_95": 0.4314, "MEAN5": 0.7882, "note": " | Δ vs val(): mAP50 -0.0000", "t": "2026-12-09 13:39:11"}
+{"event": "done", "run_id": "s85_curated_yolo11m", "minutes": 1.1, "mAP50": 0.7849, "mAP50_95": 0.4447, "MEAN5": 0.752, "note": " | Δ vs val(): mAP50 -0.0000", "t": "2026-12-09 13:40:16"}
+{"event": "done", "run_id": "s85_curated_yolo26m", "minutes": 1.1, "mAP50": 0.8218, "mAP50_95": 0.4655, "MEAN5": 0.7945, "note": " | Δ vs val(): mAP50 +0.0000", "t": "2026-12-09 13:41:21"}
+{"event": "done", "run_id": "s36_raw_rtdetr50", "minutes": 2.9, "mAP50": 0.7498, "mAP50_95": 0.3917, "MEAN5": 0.7474, "note": "", "t": "2026-12-09 13:44:14"}
+{"event": "done", "run_id": "s36_curated_rtdetr50", "minutes": 2.9, "mAP50": 0.7703, "mAP50_95": 0.4161, "MEAN5": 0.7443, "note": "", "t": "2026-12-09 13:47:08"}
+{"event": "done", "run_id": "s85_raw_rtdetr50", "minutes": 2.9, "mAP50": 0.7202, "mAP50_95": 0.3689, "MEAN5": 0.7154, "note": "", "t": "2026-12-09 13:50:01"}
+{"event": "done", "run_id": "s85_curated_rtdetr50", "minutes": 2.8, "mAP50": 0.759, "mAP50_95": 0.4194, "MEAN5": 0.7341, "note": "", "t": "2026-12-09 13:52:51"}
+{"event": "done", "run_id": "s36_raw_rtdetr101", "minutes": 3.9, "mAP50": 0.7109, "mAP50_95": 0.3845, "MEAN5": 0.7041, "note": "", "t": "2026-12-09 13:56:45"}
+{"event": "done", "run_id": "s36_curated_rtdetr101", "minutes": 3.9, "mAP50": 0.7724, "mAP50_95": 0.4138, "MEAN5": 0.7524, "note": "", "t": "2026-12-09 14:00:40"}
+{"event": "done", "run_id": "s85_raw_rtdetr101", "minutes": 3.9, "mAP50": 0.7282, "mAP50_95": 0.3942, "MEAN5": 0.7267, "note": "", "t": "2026-12-09 14:04:33"}
+{"event": "done", "run_id": "s85_curated_rtdetr101", "minutes": 4.0, "mAP50": 0.757, "mAP50_95": 0.4114, "MEAN5": 0.7305, "note": "", "t": "2026-12-09 14:08:31"}
+{"event": "done", "run_id": "s42_abl_random_removal_yolo26m", "minutes": 1.1, "mAP50": 0.7951, "mAP50_95": 0.4353, "MEAN5": 0.7894, "note": " | Δ vs val(): mAP50 -0.0000", "t": "2026-12-09 14:09:36"}
+{"event": "done", "run_id": "s42_abl_removal_only_yolo26m", "minutes": 1.1, "mAP50": 0.8007, "mAP50_95": 0.442, "MEAN5": 0.7971, "note": " | Δ vs val(): mAP50 +0.0000", "t": "2026-12-09 14:10:41"}
+{"event": "done", "run_id": "s42_8rule_yolo11m", "minutes": 1.1, "mAP50": 0.7608, "mAP50_95": 0.4135, "MEAN5": 0.7508, "note": " | Δ vs val(): mAP50 +0.0000", "t": "2026-12-09 14:11:46"}
+{"event": "done", "run_id": "s42_8rule_yolo26m", "minutes": 1.1, "mAP50": 0.8055, "mAP50_95": 0.4415, "MEAN5": 0.8031, "note": " | Δ vs val(): mAP50 -0.0000", "t": "2026-12-09 14:12:50"}
+{"event": "done", "run_id": "s42_8rule_rtdetr50", "minutes": 2.8, "mAP50": 0.7539, "mAP50_95": 0.393, "MEAN5": 0.75, "note": "", "t": "2026-12-09 14:15:41"}
+{"event": "done", "run_id": "s42_8rule_rtdetr101", "minutes": 3.9, "mAP50": 0.7606, "mAP50_95": 0.4085, "MEAN5": 0.7566, "note": "", "t": "2026-12-09 14:19:36"}
+{"event": "done", "run_id": "s36_raw_rtdetr50_bestmap", "minutes": 2.8, "mAP50": 0.7417, "mAP50_95": 0.3996, "MEAN5": 0.7382, "note": "", "t": "2026-12-09 14:22:24"}
+{"event": "done", "run_id": "s36_raw_rtdetr101_bestmap", "minutes": 3.9, "mAP50": 0.7401, "mAP50_95": 0.3965, "MEAN5": 0.7392, "note": "", "t": "2026-12-09 14:26:18"}
+{"event": "done", "run_id": "s36_curated_rtdetr50_bestmap", "minutes": 2.8, "mAP50": 0.7691, "mAP50_95": 0.4243, "MEAN5": 0.745, "note": "", "t": "2026-12-09 14:29:06"}
+{"event": "done", "run_id": "s36_curated_rtdetr101_bestmap", "minutes": 3.9, "mAP50": 0.7712, "mAP50_95": 0.4267, "MEAN5": 0.7516, "note": "", "t": "2026-12-09 14:33:00"}
+{"event": "done", "run_id": "s85_raw_rtdetr50_bestmap", "minutes": 2.8, "mAP50": 0.741, "mAP50_95": 0.3957, "MEAN5": 0.7398, "note": "", "t": "2026-12-09 14:35:47"}
+{"event": "done", "run_id": "s85_raw_rtdetr101_bestmap", "minutes": 3.9, "mAP50": 0.7282, "mAP50_95": 0.3942, "MEAN5": 0.7267, "note": "", "t": "2026-12-09 14:39:43"}
+{"event": "done", "run_id": "s85_curated_rtdetr50_bestmap", "minutes": 2.8, "mAP50": 0.759, "mAP50_95": 0.4194, "MEAN5": 0.7341, "note": "", "t": "2026-12-09 14:42:31"}
+{"event": "done", "run_id": "s85_curated_rtdetr101_bestmap", "minutes": 3.9, "mAP50": 0.757, "mAP50_95": 0.4114, "MEAN5": 0.7305, "note": "", "t": "2026-12-09 14:46:25"}
+{"event": "done", "run_id": "s42_fn_hand_yolo11m", "minutes": 1.1, "mAP50": 0.7824, "mAP50_95": 0.4355, "MEAN5": 0.7486, "note": " | Δ vs val(): mAP50 +0.0000", "t": "2026-12-09 14:47:31"}
+{"event": "done", "run_id": "s42_fn_hand_yolo26m", "minutes": 1.1, "mAP50": 0.823, "mAP50_95": 0.4663, "MEAN5": 0.7972, "note": " | Δ vs val(): mAP50 +0.0000", "t": "2026-12-09 14:48:38"}
+{"event": "done", "run_id": "s42_fn_hand_rtdetr50", "minutes": 2.8, "mAP50": 0.7926, "mAP50_95": 0.4305, "MEAN5": 0.7686, "note": "", "t": "2026-12-09 14:51:25"}
+{"event": "done", "run_id": "s42_fn_hand_rtdetr101", "minutes": 4.0, "mAP50": 0.8001, "mAP50_95": 0.4474, "MEAN5": 0.7755, "note": "", "t": "2026-12-09 14:55:26"}

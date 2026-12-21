@@ -93,3 +93,4 @@ artifacts/camber_downloads/*
 /camber/artifacts/
 /camber/inventory.csv
 .serena/
+defense/09_final_test_seeds_ablation/results/unified_v5_full/raw/runs/*/predictions.npz
