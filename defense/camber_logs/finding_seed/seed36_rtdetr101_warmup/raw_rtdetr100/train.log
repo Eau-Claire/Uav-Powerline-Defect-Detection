@@ -306,3 +306,726 @@ Notes:
 [PAUSE] raw_rtdetr100: saved epoch 11, next epoch would exceed the session budget
   [STASH] chờ upload epoch cuối xong trước khi thoát...
   [STASH] epoch 11 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (6 file, 15s)
+
+===== session 2026-11-30 16:47:54 on GPU [0, 1] =====
+[ENV VERIFIED] transformers=5.20.2
+[DNFIX] transformers đã có bản sửa chính thức cho denoising queries
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 295/1019 [00:00<00:00, 2932.33it/s]Loading weights:  30%|███       | 310/1019 [00:00<00:00, 3098.18it/s]Loading weights:  58%|█████▊    | 589/1019 [00:00<00:00, 2593.00it/s]Loading weights:  61%|██████    | 620/1019 [00:00<00:00, 2717.30it/s]Loading weights:  84%|████████▎ | 851/1019 [00:00<00:00, 2530.89it/s]Loading weights:  88%|████████▊ | 895/1019 [00:00<00:00, 2606.39it/s]Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2599.60it/s]
+Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2687.95it/s]
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[raw_rtdetr100] RESUME from epoch 12 | 2 GPU x batch 4 x accum 2 = 16 ảnh / bước optimizer
+[raw_rtdetr100] warmup=2000 bước optimizer | AMP=False | VAL_AMP=False
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  epoch 12 step 200/2292 loss 14.9754 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 12 step 400/2292 loss 15.3293 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 12 step 600/2292 loss 15.3278 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 12 step 800/2292 loss 15.3158 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 12 step 1000/2292 loss 15.3007 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 12 step 1200/2292 loss 15.4223 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 12 step 1400/2292 loss 15.4253 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 12 step 1600/2292 loss 15.4465 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 12 step 1800/2292 loss 15.4114 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 12 step 2000/2292 loss 15.3867 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 12 step 2200/2292 loss 15.3744 lr_head 8.85e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 12 VAL mAP50 0.6791 mAP50-95 0.3432 MEAN_5 0.6372 P 0.7421 R 0.6582
+[raw_rtdetr100] epoch 12/50 train 15.3753 val 10.8964 (52.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 12 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 19s)
+  epoch 13 step 200/2292 loss 14.5007 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 13 step 400/2292 loss 14.5755 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 13 step 600/2292 loss 14.6179 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 13 step 800/2292 loss 14.6800 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 13 step 1000/2292 loss 14.6570 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 13 step 1200/2292 loss 14.6891 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 13 step 1400/2292 loss 14.7653 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 13 step 1600/2292 loss 14.8979 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 13 step 1800/2292 loss 14.8855 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 13 step 2000/2292 loss 14.8590 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 13 step 2200/2292 loss 14.9123 lr_head 8.65e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 13 VAL mAP50 0.6669 mAP50-95 0.3414 MEAN_5 0.6209 P 0.7448 R 0.6237
+[raw_rtdetr100] epoch 13/50 train 14.9289 val 10.6671 (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 13 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 21s)
+  epoch 14 step 200/2292 loss 14.3654 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 14 step 400/2292 loss 14.3229 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 14 step 600/2292 loss 14.1616 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 14 step 800/2292 loss 14.2890 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (17 min)
+  epoch 14 step 1000/2292 loss 14.3253 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 14 step 1200/2292 loss 14.3598 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 14 step 1400/2292 loss 14.3809 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 14 step 1600/2292 loss 14.4003 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 14 step 1800/2292 loss 14.3830 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 14 step 2000/2292 loss 14.3642 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 14 step 2200/2292 loss 14.3131 lr_head 8.42e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 14 VAL mAP50 0.7237 mAP50-95 0.3721 MEAN_5 0.6847 P 0.7570 R 0.7021 *best mAP*
+[raw_rtdetr100] epoch 14/50 train 14.3093 val 10.1748 *best* (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 14 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (6 file, 34s)
+  epoch 15 step 200/2292 loss 13.8229 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 15 step 400/2292 loss 13.8418 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 15 step 600/2292 loss 13.9812 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 15 step 800/2292 loss 13.9579 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (17 min)
+  epoch 15 step 1000/2292 loss 13.8716 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 15 step 1200/2292 loss 13.7991 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 15 step 1400/2292 loss 13.7741 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 15 step 1600/2292 loss 13.8045 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 15 step 1800/2292 loss 13.7828 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 15 step 2000/2292 loss 13.7706 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 15 step 2200/2292 loss 13.7460 lr_head 8.19e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 15 VAL mAP50 0.7056 mAP50-95 0.3649 MEAN_5 0.6690 P 0.7634 R 0.6904
+[raw_rtdetr100] epoch 15/50 train 13.7563 val 10.4406 (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 15 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 19s)
+  epoch 16 step 200/2292 loss 13.1419 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 16 step 400/2292 loss 13.1073 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 16 step 600/2292 loss 13.2214 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 16 step 800/2292 loss 13.1522 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (17 min)
+  epoch 16 step 1000/2292 loss 13.1206 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 16 step 1200/2292 loss 13.1009 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 16 step 1400/2292 loss 13.1246 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 16 step 1600/2292 loss 13.1468 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 16 step 1800/2292 loss 13.1396 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 16 step 2000/2292 loss 13.1644 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 16 step 2200/2292 loss 13.1488 lr_head 7.94e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 16 VAL mAP50 0.7188 mAP50-95 0.3715 MEAN_5 0.6799 P 0.8089 R 0.6905
+[raw_rtdetr100] epoch 16/50 train 13.1570 val 10.1643 *best* (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 16 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 25s)
+  epoch 17 step 200/2292 loss 12.7579 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 17 step 400/2292 loss 12.6787 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 17 step 600/2292 loss 12.5743 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 17 step 800/2292 loss 12.6435 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (17 min)
+  epoch 17 step 1000/2292 loss 12.6213 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 17 step 1200/2292 loss 12.6657 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 17 step 1400/2292 loss 12.7069 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 17 step 1600/2292 loss 12.6990 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 17 step 1800/2292 loss 12.6918 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 17 step 2000/2292 loss 12.7350 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 17 step 2200/2292 loss 12.7529 lr_head 7.68e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 17 VAL mAP50 0.7369 mAP50-95 0.3734 MEAN_5 0.7072 P 0.8235 R 0.7054 *best mAP*
+[raw_rtdetr100] epoch 17/50 train 12.7642 val 10.2718 (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 17 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 25s)
+  epoch 18 step 200/2292 loss 12.2009 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 18 step 400/2292 loss 12.2325 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 18 step 600/2292 loss 12.2050 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 18 step 800/2292 loss 12.2174 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 18 step 1000/2292 loss 12.1915 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 18 step 1200/2292 loss 12.1913 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 18 step 1400/2292 loss 12.1858 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 18 step 1600/2292 loss 12.2134 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 18 step 1800/2292 loss 12.2438 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 18 step 2000/2292 loss 12.2706 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 18 step 2200/2292 loss 12.3173 lr_head 7.41e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 18 VAL mAP50 0.7462 mAP50-95 0.3857 MEAN_5 0.7147 P 0.8162 R 0.7148 *best mAP*
+[raw_rtdetr100] epoch 18/50 train 12.3307 val 10.1509 *best* (51.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 18 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (6 file, 32s)
+  epoch 19 step 200/2292 loss 12.1687 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 19 step 400/2292 loss 12.1825 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 19 step 600/2292 loss 12.0584 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 19 step 800/2292 loss 12.0233 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 19 step 1000/2292 loss 12.0877 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 19 step 1200/2292 loss 12.0972 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 19 step 1400/2292 loss 12.1086 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 19 step 1600/2292 loss 12.0862 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 19 step 1800/2292 loss 12.1147 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 19 step 2000/2292 loss 12.1172 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 19 step 2200/2292 loss 12.1311 lr_head 7.13e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 19 VAL mAP50 0.7504 mAP50-95 0.3864 MEAN_5 0.7188 P 0.8169 R 0.7200 *best mAP*
+[raw_rtdetr100] epoch 19/50 train 12.1322 val 10.2320 (51.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 19 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 25s)
+  epoch 20 step 200/2292 loss 11.8573 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 20 step 400/2292 loss 11.7157 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 20 step 600/2292 loss 11.5774 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 20 step 800/2292 loss 11.5720 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 20 step 1000/2292 loss 11.5398 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 20 step 1200/2292 loss 11.5606 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 20 step 1400/2292 loss 11.5577 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 20 step 1600/2292 loss 11.5677 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 20 step 1800/2292 loss 11.5855 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 20 step 2000/2292 loss 11.5698 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 20 step 2200/2292 loss 11.5636 lr_head 6.84e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 20 VAL mAP50 0.7419 mAP50-95 0.3846 MEAN_5 0.7064 P 0.8103 R 0.7105
+[raw_rtdetr100] epoch 20/50 train 11.5860 val 10.2323 (51.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 20 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 20s)
+  epoch 21 step 200/2292 loss 10.8184 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 21 step 400/2292 loss 10.9647 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 21 step 600/2292 loss 11.0718 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 21 step 800/2292 loss 11.1301 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 21 step 1000/2292 loss 11.1918 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 21 step 1200/2292 loss 11.2255 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 21 step 1400/2292 loss 11.1869 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 21 step 1600/2292 loss 11.2035 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 21 step 1800/2292 loss 11.2038 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 21 step 2000/2292 loss 11.1677 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 21 step 2200/2292 loss 11.1663 lr_head 6.55e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 21 VAL mAP50 0.7519 mAP50-95 0.3949 MEAN_5 0.7185 P 0.8427 R 0.7048 *best mAP*
+[raw_rtdetr100] epoch 21/50 train 11.1593 val 9.9717 *best* (51.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 21 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (6 file, 32s)
+  epoch 22 step 200/2292 loss 10.2833 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 22 step 400/2292 loss 10.2852 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 22 step 600/2292 loss 10.4006 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 22 step 800/2292 loss 10.4363 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 22 step 1000/2292 loss 10.5136 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 22 step 1200/2292 loss 10.5087 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 22 step 1400/2292 loss 10.5044 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 22 step 1600/2292 loss 10.5230 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 22 step 1800/2292 loss 10.4940 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 22 step 2000/2292 loss 10.5525 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 22 step 2200/2292 loss 10.5770 lr_head 6.25e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 22 VAL mAP50 0.7528 mAP50-95 0.3980 MEAN_5 0.7177 P 0.8239 R 0.7125 *best mAP*
+[raw_rtdetr100] epoch 22/50 train 10.5771 val 10.0179 (52.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 22 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 24s)
+  epoch 23 step 200/2292 loss 10.2946 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (4 min)
+  epoch 23 step 400/2292 loss 10.2290 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 23 step 600/2292 loss 10.1730 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (13 min)
+  epoch 23 step 800/2292 loss 10.2245 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 23 step 1000/2292 loss 10.2385 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (22 min)
+  epoch 23 step 1200/2292 loss 10.2412 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (26 min)
+  epoch 23 step 1400/2292 loss 10.2242 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (31 min)
+  epoch 23 step 1600/2292 loss 10.2506 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 23 step 1800/2292 loss 10.2505 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 23 step 2000/2292 loss 10.2411 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 23 step 2200/2292 loss 10.2302 lr_head 5.94e-04 fp32_retry 0 nan_skip 0 (48 min)
+[raw_rtdetr100] epoch 23 VAL mAP50 0.7606 mAP50-95 0.4037 MEAN_5 0.7276 P 0.8298 R 0.7211 *best mAP*
+[raw_rtdetr100] epoch 23/50 train 10.2015 val 9.9163 *best* (51.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[PAUSE] raw_rtdetr100: saved epoch 23, next epoch would exceed the session budget
+  [STASH] chờ upload epoch cuối xong trước khi thoát...
+  [STASH] epoch 23 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (6 file, 32s)
+
+===== session 2026-12-01 04:26:49 on GPU [0, 1] =====
+[ENV VERIFIED] transformers=5.20.2
+[DNFIX] transformers đã có bản sửa chính thức cho denoising queries
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 291/1019 [00:00<00:00, 2908.05it/s]Loading weights:  30%|██▉       | 301/1019 [00:00<00:00, 3007.03it/s]Loading weights:  59%|█████▉    | 602/1019 [00:00<00:00, 2930.67it/s]Loading weights:  57%|█████▋    | 582/1019 [00:00<00:00, 2560.60it/s]Loading weights:  88%|████████▊ | 896/1019 [00:00<00:00, 2704.12it/s]Loading weights:  83%|████████▎ | 841/1019 [00:00<00:00, 2423.88it/s]Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2812.88it/s]
+Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2652.37it/s]
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[raw_rtdetr100] RESUME from epoch 24 | 2 GPU x batch 4 x accum 2 = 16 ảnh / bước optimizer
+[raw_rtdetr100] warmup=2000 bước optimizer | AMP=False | VAL_AMP=False
+/usr/local/lib/python3.13/dist-packages/transformers/models/rt_detr/modeling_rt_detr.py:1641: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  level_start_index = torch.cat((spatial_shapes.new_zeros((1,)), spatial_shapes.prod(1).cumsum(0)[:-1]))
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  epoch 24 step 200/2292 loss 9.6848 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 24 step 400/2292 loss 9.5964 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 24 step 600/2292 loss 9.6227 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 24 step 800/2292 loss 9.6864 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 24 step 1000/2292 loss 9.6616 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 24 step 1200/2292 loss 9.6597 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 24 step 1400/2292 loss 9.6870 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 24 step 1600/2292 loss 9.7092 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 24 step 1800/2292 loss 9.7349 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 24 step 2000/2292 loss 9.7442 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 24 step 2200/2292 loss 9.7662 lr_head 5.63e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 24 VAL mAP50 0.7669 mAP50-95 0.4063 MEAN_5 0.7367 P 0.8362 R 0.7328 *best mAP*
+[raw_rtdetr100] epoch 24/50 train 9.7686 val 10.0229 (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 24 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 26s)
+  epoch 25 step 200/2292 loss 8.9180 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 25 step 400/2292 loss 9.1675 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 25 step 600/2292 loss 9.1983 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 25 step 800/2292 loss 9.2093 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 25 step 1000/2292 loss 9.2174 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 25 step 1200/2292 loss 9.2474 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 25 step 1400/2292 loss 9.2944 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 25 step 1600/2292 loss 9.3022 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 25 step 1800/2292 loss 9.3186 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 25 step 2000/2292 loss 9.3206 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 25 step 2200/2292 loss 9.3217 lr_head 5.32e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 25 VAL mAP50 0.7599 mAP50-95 0.4052 MEAN_5 0.7262 P 0.8529 R 0.7112
+[raw_rtdetr100] epoch 25/50 train 9.3251 val 9.8670 *best* (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 25 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 26s)
+  epoch 26 step 200/2292 loss 8.6553 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 26 step 400/2292 loss 8.7353 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 26 step 600/2292 loss 8.7734 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 26 step 800/2292 loss 8.7783 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 26 step 1000/2292 loss 8.8080 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 26 step 1200/2292 loss 8.8106 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 26 step 1400/2292 loss 8.8019 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 26 step 1600/2292 loss 8.7950 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 26 step 1800/2292 loss 8.7930 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 26 step 2000/2292 loss 8.8194 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 26 step 2200/2292 loss 8.8465 lr_head 5.00e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 26 VAL mAP50 0.7550 mAP50-95 0.3998 MEAN_5 0.7234 P 0.8312 R 0.7201
+[raw_rtdetr100] epoch 26/50 train 8.8404 val 9.9992 (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 26 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 17s)
+  epoch 27 step 200/2292 loss 8.2837 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 27 step 400/2292 loss 8.4005 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 27 step 600/2292 loss 8.3540 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 27 step 800/2292 loss 8.3485 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 27 step 1000/2292 loss 8.3781 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 27 step 1200/2292 loss 8.4005 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 27 step 1400/2292 loss 8.3893 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 27 step 1600/2292 loss 8.4210 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 27 step 1800/2292 loss 8.4321 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 27 step 2000/2292 loss 8.4439 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 27 step 2200/2292 loss 8.4738 lr_head 4.69e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 27 VAL mAP50 0.7449 mAP50-95 0.3991 MEAN_5 0.7093 P 0.8349 R 0.7057
+[raw_rtdetr100] epoch 27/50 train 8.4692 val 10.0572 (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 27 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 17s)
+  epoch 28 step 200/2292 loss 8.3024 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 28 step 400/2292 loss 8.1404 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 28 step 600/2292 loss 8.0557 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 28 step 800/2292 loss 8.0455 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 28 step 1000/2292 loss 8.0431 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 28 step 1200/2292 loss 8.0404 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 28 step 1400/2292 loss 8.0615 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 28 step 1600/2292 loss 8.0599 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 28 step 1800/2292 loss 8.0532 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 28 step 2000/2292 loss 8.0489 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 28 step 2200/2292 loss 8.0495 lr_head 4.38e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 28 VAL mAP50 0.7410 mAP50-95 0.3982 MEAN_5 0.7030 P 0.8487 R 0.7023
+[raw_rtdetr100] epoch 28/50 train 8.0500 val 10.1123 (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 28 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 21s)
+  epoch 29 step 200/2292 loss 7.7839 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 29 step 400/2292 loss 7.6078 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 29 step 600/2292 loss 7.6260 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 29 step 800/2292 loss 7.6872 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 29 step 1000/2292 loss 7.6949 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 29 step 1200/2292 loss 7.6986 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 29 step 1400/2292 loss 7.6933 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 29 step 1600/2292 loss 7.7152 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 29 step 1800/2292 loss 7.7403 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 29 step 2000/2292 loss 7.7473 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 29 step 2200/2292 loss 7.7399 lr_head 4.07e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 29 VAL mAP50 0.7604 mAP50-95 0.4005 MEAN_5 0.7282 P 0.8702 R 0.7207
+[raw_rtdetr100] epoch 29/50 train 7.7504 val 10.0097 (54.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 29 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 19s)
+  epoch 30 step 200/2292 loss 7.3841 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 30 step 400/2292 loss 7.3556 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 30 step 600/2292 loss 7.3666 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 30 step 800/2292 loss 7.3396 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 30 step 1000/2292 loss 7.2975 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 30 step 1200/2292 loss 7.2920 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 30 step 1400/2292 loss 7.2710 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 30 step 1600/2292 loss 7.2709 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 30 step 1800/2292 loss 7.2854 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 30 step 2000/2292 loss 7.2916 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 30 step 2200/2292 loss 7.2966 lr_head 3.76e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 30 VAL mAP50 0.7610 mAP50-95 0.4046 MEAN_5 0.7266 P 0.8275 R 0.7449
+[raw_rtdetr100] epoch 30/50 train 7.2939 val 10.0903 (54.3 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 30 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 20s)
+  epoch 31 step 200/2292 loss 7.0024 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 31 step 400/2292 loss 6.9478 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 31 step 600/2292 loss 6.9897 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 31 step 800/2292 loss 6.9854 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 31 step 1000/2292 loss 6.9998 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 31 step 1200/2292 loss 6.9906 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 31 step 1400/2292 loss 7.0007 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 31 step 1600/2292 loss 6.9879 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 31 step 1800/2292 loss 6.9882 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 31 step 2000/2292 loss 6.9822 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 31 step 2200/2292 loss 6.9652 lr_head 3.46e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 31 VAL mAP50 0.7610 mAP50-95 0.4079 MEAN_5 0.7284 P 0.8342 R 0.7463
+[raw_rtdetr100] epoch 31/50 train 6.9604 val 9.9187 (54.3 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 31 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 18s)
+  epoch 32 step 200/2292 loss 6.6415 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 32 step 400/2292 loss 6.5526 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 32 step 600/2292 loss 6.6121 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 32 step 800/2292 loss 6.6043 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 32 step 1000/2292 loss 6.6227 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 32 step 1200/2292 loss 6.6161 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (28 min)
+  epoch 32 step 1400/2292 loss 6.5796 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 32 step 1600/2292 loss 6.5790 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 32 step 1800/2292 loss 6.6120 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 32 step 2000/2292 loss 6.6036 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 32 step 2200/2292 loss 6.6041 lr_head 3.17e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 32 VAL mAP50 0.7563 mAP50-95 0.4061 MEAN_5 0.7221 P 0.8331 R 0.7457
+[raw_rtdetr100] epoch 32/50 train 6.5959 val 10.1483 (54.4 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 32 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 19s)
+  epoch 33 step 200/2292 loss 6.4106 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 33 step 400/2292 loss 6.3321 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 33 step 600/2292 loss 6.3097 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 33 step 800/2292 loss 6.2791 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 33 step 1000/2292 loss 6.2787 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 33 step 1200/2292 loss 6.2500 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 33 step 1400/2292 loss 6.2299 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 33 step 1600/2292 loss 6.2173 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 33 step 1800/2292 loss 6.2102 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 33 step 2000/2292 loss 6.2040 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 33 step 2200/2292 loss 6.2193 lr_head 2.88e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 33 VAL mAP50 0.7677 mAP50-95 0.4080 MEAN_5 0.7359 P 0.8432 R 0.7388 *best mAP*
+[raw_rtdetr100] epoch 33/50 train 6.2139 val 10.0342 (54.3 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 33 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (5 file, 27s)
+  epoch 34 step 200/2292 loss 5.5844 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 34 step 400/2292 loss 5.6245 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (9 min)
+  epoch 34 step 600/2292 loss 5.7071 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 34 step 800/2292 loss 5.7699 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (18 min)
+  epoch 34 step 1000/2292 loss 5.8033 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (23 min)
+  epoch 34 step 1200/2292 loss 5.8316 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (27 min)
+  epoch 34 step 1400/2292 loss 5.8541 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (32 min)
+  epoch 34 step 1600/2292 loss 5.8587 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (37 min)
+  epoch 34 step 1800/2292 loss 5.8649 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (41 min)
+  epoch 34 step 2000/2292 loss 5.8657 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (46 min)
+  epoch 34 step 2200/2292 loss 5.8761 lr_head 2.60e-04 fp32_retry 0 nan_skip 0 (50 min)
+[raw_rtdetr100] epoch 34 VAL mAP50 0.7472 mAP50-95 0.4034 MEAN_5 0.7101 P 0.8587 R 0.7215
+[raw_rtdetr100] epoch 34/50 train 5.8724 val 10.1016 (54.3 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[PAUSE] raw_rtdetr100: saved epoch 34, next epoch would exceed the session budget
+  [STASH] chờ upload epoch cuối xong trước khi thoát...
+  [STASH] epoch 34 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 19s)
+
+===== session 2026-12-01 16:46:03 on GPU [0, 1] =====
+[ENV VERIFIED] transformers=5.20.2
+[DNFIX] transformers đã có bản sửa chính thức cho denoising queries
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 287/1019 [00:00<00:00, 2866.61it/s]Loading weights:  33%|███▎      | 336/1019 [00:00<00:00, 3323.41it/s]Loading weights:  56%|█████▋    | 574/1019 [00:00<00:00, 2610.83it/s]Loading weights:  66%|██████▌   | 669/1019 [00:00<00:00, 2734.04it/s]Loading weights:  82%|████████▏ | 837/1019 [00:00<00:00, 2564.86it/s]Loading weights:  93%|█████████▎| 949/1019 [00:00<00:00, 2732.27it/s]Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2803.95it/s]
+Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2640.86it/s]
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[raw_rtdetr100] RESUME from epoch 35 | 2 GPU x batch 4 x accum 2 = 16 ảnh / bước optimizer
+[raw_rtdetr100] warmup=2000 bước optimizer | AMP=False | VAL_AMP=False
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  epoch 35 step 200/2292 loss 5.7002 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 35 step 400/2292 loss 5.6826 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 35 step 600/2292 loss 5.6168 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 35 step 800/2292 loss 5.5693 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 35 step 1000/2292 loss 5.5708 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 35 step 1200/2292 loss 5.5849 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 35 step 1400/2292 loss 5.5912 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 35 step 1600/2292 loss 5.5900 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 35 step 1800/2292 loss 5.5614 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 35 step 2000/2292 loss 5.5464 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 35 step 2200/2292 loss 5.5353 lr_head 2.33e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 35 VAL mAP50 0.7660 mAP50-95 0.4109 MEAN_5 0.7311 P 0.8619 R 0.7432
+[raw_rtdetr100] epoch 35/50 train 5.5309 val 10.0871 (58.1 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 35 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 36 step 200/2292 loss 5.1975 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 36 step 400/2292 loss 5.2891 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 36 step 600/2292 loss 5.2168 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 36 step 800/2292 loss 5.1955 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 36 step 1000/2292 loss 5.1769 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 36 step 1200/2292 loss 5.1724 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 36 step 1400/2292 loss 5.1871 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 36 step 1600/2292 loss 5.1981 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 36 step 1800/2292 loss 5.2066 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 36 step 2000/2292 loss 5.2194 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 36 step 2200/2292 loss 5.2113 lr_head 2.07e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 36 VAL mAP50 0.7663 mAP50-95 0.4091 MEAN_5 0.7332 P 0.8634 R 0.7276
+[raw_rtdetr100] epoch 36/50 train 5.2069 val 10.0123 (58.1 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 36 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 8s)
+  epoch 37 step 200/2292 loss 4.8930 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 37 step 400/2292 loss 4.9858 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 37 step 600/2292 loss 4.9136 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 37 step 800/2292 loss 4.8672 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 37 step 1000/2292 loss 4.9091 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 37 step 1200/2292 loss 4.9304 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 37 step 1400/2292 loss 4.8907 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 37 step 1600/2292 loss 4.8990 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 37 step 1800/2292 loss 4.9024 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 37 step 2000/2292 loss 4.9036 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 37 step 2200/2292 loss 4.9048 lr_head 1.82e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 37 VAL mAP50 0.7622 mAP50-95 0.4082 MEAN_5 0.7277 P 0.8628 R 0.7364
+[raw_rtdetr100] epoch 37/50 train 4.9002 val 10.0807 (58.1 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 37 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 38 step 200/2292 loss 4.5820 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 38 step 400/2292 loss 4.6537 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 38 step 600/2292 loss 4.6330 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 38 step 800/2292 loss 4.6293 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 38 step 1000/2292 loss 4.6359 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 38 step 1200/2292 loss 4.6361 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 38 step 1400/2292 loss 4.6234 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 38 step 1600/2292 loss 4.6232 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (39 min)
+  epoch 38 step 1800/2292 loss 4.6271 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (44 min)
+  epoch 38 step 2000/2292 loss 4.6262 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 38 step 2200/2292 loss 4.6161 lr_head 1.59e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 38 VAL mAP50 0.7571 mAP50-95 0.4097 MEAN_5 0.7218 P 0.8606 R 0.7328
+[raw_rtdetr100] epoch 38/50 train 4.6059 val 10.1784 (58.2 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 38 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 39 step 200/2292 loss 4.1743 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 39 step 400/2292 loss 4.3002 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 39 step 600/2292 loss 4.3488 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 39 step 800/2292 loss 4.3260 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 39 step 1000/2292 loss 4.3243 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 39 step 1200/2292 loss 4.3431 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 39 step 1400/2292 loss 4.3368 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 39 step 1600/2292 loss 4.3164 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 39 step 1800/2292 loss 4.3232 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 39 step 2000/2292 loss 4.3345 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 39 step 2200/2292 loss 4.3243 lr_head 1.36e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 39 VAL mAP50 0.7623 mAP50-95 0.4072 MEAN_5 0.7276 P 0.8620 R 0.7275
+[raw_rtdetr100] epoch 39/50 train 4.3194 val 10.2156 (58.7 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 39 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 8s)
+  epoch 40 step 200/2292 loss 4.1005 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 40 step 400/2292 loss 4.1047 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 40 step 600/2292 loss 4.1248 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 40 step 800/2292 loss 4.0884 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 40 step 1000/2292 loss 4.0765 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 40 step 1200/2292 loss 4.0757 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 40 step 1400/2292 loss 4.0736 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 40 step 1600/2292 loss 4.0725 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 40 step 1800/2292 loss 4.0648 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 40 step 2000/2292 loss 4.0609 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (49 min)
+  epoch 40 step 2200/2292 loss 4.0579 lr_head 1.16e-04 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 40 VAL mAP50 0.7621 mAP50-95 0.4072 MEAN_5 0.7285 P 0.8522 R 0.7383
+[raw_rtdetr100] epoch 40/50 train 4.0527 val 10.2739 (58.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 40 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 41 step 200/2292 loss 3.7587 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 41 step 400/2292 loss 3.7146 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 41 step 600/2292 loss 3.7748 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 41 step 800/2292 loss 3.7774 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 41 step 1000/2292 loss 3.7782 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 41 step 1200/2292 loss 3.8005 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 41 step 1400/2292 loss 3.7823 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 41 step 1600/2292 loss 3.7876 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 41 step 1800/2292 loss 3.7690 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 41 step 2000/2292 loss 3.7734 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (50 min)
+  epoch 41 step 2200/2292 loss 3.7876 lr_head 9.64e-05 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 41 VAL mAP50 0.7509 mAP50-95 0.4063 MEAN_5 0.7166 P 0.8740 R 0.7248
+[raw_rtdetr100] epoch 41/50 train 3.7863 val 10.3473 (58.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 41 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 8s)
+  epoch 42 step 200/2292 loss 3.5814 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 42 step 400/2292 loss 3.5597 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 42 step 600/2292 loss 3.5594 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 42 step 800/2292 loss 3.5481 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 42 step 1000/2292 loss 3.5704 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 42 step 1200/2292 loss 3.5641 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 42 step 1400/2292 loss 3.5547 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 42 step 1600/2292 loss 3.5525 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 42 step 1800/2292 loss 3.5557 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 42 step 2000/2292 loss 3.5311 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (50 min)
+  epoch 42 step 2200/2292 loss 3.5374 lr_head 7.88e-05 fp32_retry 0 nan_skip 0 (54 min)
+[raw_rtdetr100] epoch 42 VAL mAP50 0.7559 mAP50-95 0.4084 MEAN_5 0.7215 P 0.8679 R 0.7287
+[raw_rtdetr100] epoch 42/50 train 3.5406 val 10.4015 (58.8 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 42 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 43 step 200/2292 loss 3.3822 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 43 step 400/2292 loss 3.3598 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 43 step 600/2292 loss 3.3838 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 43 step 800/2292 loss 3.3788 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 43 step 1000/2292 loss 3.3811 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 43 step 1200/2292 loss 3.3653 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 43 step 1400/2292 loss 3.3641 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 43 step 1600/2292 loss 3.3558 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 43 step 1800/2292 loss 3.3374 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 43 step 2000/2292 loss 3.3300 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (50 min)
+  epoch 43 step 2200/2292 loss 3.3354 lr_head 6.28e-05 fp32_retry 0 nan_skip 0 (55 min)
+[raw_rtdetr100] epoch 43 VAL mAP50 0.7549 mAP50-95 0.4050 MEAN_5 0.7206 P 0.8500 R 0.7309
+[raw_rtdetr100] epoch 43/50 train 3.3322 val 10.5601 (58.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 43 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 9s)
+  epoch 44 step 200/2292 loss 3.1263 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 44 step 400/2292 loss 3.1240 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 44 step 600/2292 loss 3.1203 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (15 min)
+  epoch 44 step 800/2292 loss 3.1252 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (20 min)
+  epoch 44 step 1000/2292 loss 3.1444 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (25 min)
+  epoch 44 step 1200/2292 loss 3.1684 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (30 min)
+  epoch 44 step 1400/2292 loss 3.1594 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (35 min)
+  epoch 44 step 1600/2292 loss 3.1516 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (40 min)
+  epoch 44 step 1800/2292 loss 3.1420 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (45 min)
+  epoch 44 step 2000/2292 loss 3.1400 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (50 min)
+  epoch 44 step 2200/2292 loss 3.1351 lr_head 4.85e-05 fp32_retry 0 nan_skip 0 (55 min)
+[raw_rtdetr100] epoch 44 VAL mAP50 0.7586 mAP50-95 0.4069 MEAN_5 0.7249 P 0.8581 R 0.7407
+[raw_rtdetr100] epoch 44/50 train 3.1394 val 10.5271 (58.9 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[PAUSE] raw_rtdetr100: saved epoch 44, next epoch would exceed the session budget
+  [STASH] chờ upload epoch cuối xong trước khi thoát...
+  [STASH] epoch 44 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 7s)
+
+===== session 2026-12-07 03:41:50 on GPU [0, 1] =====
+[ENV VERIFIED] transformers=5.20.2
+[DNFIX] transformers đã có bản sửa chính thức cho denoising queries
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:   0%|          | 0/1019 [00:00<?, ?it/s]Loading weights:  31%|███       | 311/1019 [00:00<00:00, 3087.71it/s]Loading weights:  28%|██▊       | 284/1019 [00:00<00:00, 2836.57it/s]Loading weights:  61%|██████    | 620/1019 [00:00<00:00, 2775.36it/s]Loading weights:  56%|█████▌    | 568/1019 [00:00<00:00, 2695.86it/s]Loading weights:  88%|████████▊ | 900/1019 [00:00<00:00, 2622.23it/s]Loading weights:  82%|████████▏ | 839/1019 [00:00<00:00, 2534.99it/s]Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2680.92it/s]
+Loading weights: 100%|██████████| 1019/1019 [00:00<00:00, 2616.08it/s]
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] [1mRTDetrForObjectDetection LOAD REPORT[0m from: PekingU/rtdetr_r101vd
+Key                                                 | Status   |                                                                                        
+----------------------------------------------------+----------+----------------------------------------------------------------------------------------
+model.enc_score_head.weight                         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.decoder.class_embed.{0, 1, 2, 3, 4, 5}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([6, 256])
+model.enc_score_head.bias                           | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([6])          
+model.denoising_class_embed.weight                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([7, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[raw_rtdetr100] RESUME from epoch 45 | 2 GPU x batch 4 x accum 2 = 16 ảnh / bước optimizer
+[raw_rtdetr100] warmup=2000 bước optimizer | AMP=False | VAL_AMP=False
+/usr/local/lib/python3.13/dist-packages/transformers/models/rt_detr/modeling_rt_detr.py:1641: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  level_start_index = torch.cat((spatial_shapes.new_zeros((1,)), spatial_shapes.prod(1).cumsum(0)[:-1]))
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  epoch 45 step 200/2292 loss 3.0171 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 45 step 400/2292 loss 2.9288 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 45 step 600/2292 loss 2.9576 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 45 step 800/2292 loss 2.9698 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 45 step 1000/2292 loss 2.9578 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 45 step 1200/2292 loss 2.9685 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 45 step 1400/2292 loss 2.9628 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 45 step 1600/2292 loss 2.9784 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 45 step 1800/2292 loss 2.9761 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 45 step 2000/2292 loss 2.9767 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 45 step 2200/2292 loss 2.9813 lr_head 3.61e-05 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 45 VAL mAP50 0.7604 mAP50-95 0.4088 MEAN_5 0.7281 P 0.8644 R 0.7382
+[raw_rtdetr100] epoch 45/50 train 2.9760 val 10.6147 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 45 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)
+  epoch 46 step 200/2292 loss 2.7490 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 46 step 400/2292 loss 2.7652 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 46 step 600/2292 loss 2.8768 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 46 step 800/2292 loss 2.8449 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 46 step 1000/2292 loss 2.8498 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 46 step 1200/2292 loss 2.8487 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 46 step 1400/2292 loss 2.8536 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 46 step 1600/2292 loss 2.8512 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 46 step 1800/2292 loss 2.8341 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 46 step 2000/2292 loss 2.8243 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 46 step 2200/2292 loss 2.8332 lr_head 2.54e-05 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 46 VAL mAP50 0.7544 mAP50-95 0.4036 MEAN_5 0.7209 P 0.8631 R 0.7330
+[raw_rtdetr100] epoch 46/50 train 2.8300 val 10.6693 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 46 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)
+  epoch 47 step 200/2292 loss 2.6995 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 47 step 400/2292 loss 2.6920 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 47 step 600/2292 loss 2.7463 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 47 step 800/2292 loss 2.7087 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 47 step 1000/2292 loss 2.7008 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 47 step 1200/2292 loss 2.7056 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 47 step 1400/2292 loss 2.7066 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 47 step 1600/2292 loss 2.6962 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 47 step 1800/2292 loss 2.7007 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 47 step 2000/2292 loss 2.6937 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 47 step 2200/2292 loss 2.6953 lr_head 1.67e-05 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 47 VAL mAP50 0.7542 mAP50-95 0.4049 MEAN_5 0.7203 P 0.8610 R 0.7359
+[raw_rtdetr100] epoch 47/50 train 2.7009 val 10.7282 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 47 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)
+  epoch 48 step 200/2292 loss 2.5786 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 48 step 400/2292 loss 2.5689 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 48 step 600/2292 loss 2.6666 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 48 step 800/2292 loss 2.6618 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 48 step 1000/2292 loss 2.6498 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 48 step 1200/2292 loss 2.6440 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 48 step 1400/2292 loss 2.6529 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 48 step 1600/2292 loss 2.6375 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 48 step 1800/2292 loss 2.6368 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 48 step 2000/2292 loss 2.6317 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 48 step 2200/2292 loss 2.6330 lr_head 9.85e-06 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 48 VAL mAP50 0.7563 mAP50-95 0.4056 MEAN_5 0.7229 P 0.8655 R 0.7333
+[raw_rtdetr100] epoch 48/50 train 2.6311 val 10.7502 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 48 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)
+  epoch 49 step 200/2292 loss 2.6115 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 49 step 400/2292 loss 2.5473 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 49 step 600/2292 loss 2.5520 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 49 step 800/2292 loss 2.5479 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 49 step 1000/2292 loss 2.5497 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 49 step 1200/2292 loss 2.5341 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 49 step 1400/2292 loss 2.5378 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 49 step 1600/2292 loss 2.5445 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 49 step 1800/2292 loss 2.5492 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 49 step 2000/2292 loss 2.5540 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 49 step 2200/2292 loss 2.5563 lr_head 4.94e-06 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 49 VAL mAP50 0.7588 mAP50-95 0.4062 MEAN_5 0.7260 P 0.8631 R 0.7426
+[raw_rtdetr100] epoch 49/50 train 2.5522 val 10.7981 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[DNFIX VERIFIED] main loss dùng đúng 300 query; calls=0
+  [STASH] epoch 49 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)
+  epoch 50 step 200/2292 loss 2.6920 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (5 min)
+  epoch 50 step 400/2292 loss 2.5507 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (10 min)
+  epoch 50 step 600/2292 loss 2.5522 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (14 min)
+  epoch 50 step 800/2292 loss 2.5509 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (19 min)
+  epoch 50 step 1000/2292 loss 2.5594 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (24 min)
+  epoch 50 step 1200/2292 loss 2.5516 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (29 min)
+  epoch 50 step 1400/2292 loss 2.5463 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (34 min)
+  epoch 50 step 1600/2292 loss 2.5268 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (38 min)
+  epoch 50 step 1800/2292 loss 2.5218 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (43 min)
+  epoch 50 step 2000/2292 loss 2.5183 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (48 min)
+  epoch 50 step 2200/2292 loss 2.5151 lr_head 1.99e-06 fp32_retry 0 nan_skip 0 (53 min)
+[raw_rtdetr100] epoch 50 VAL mAP50 0.7566 mAP50-95 0.4065 MEAN_5 0.7234 P 0.8613 R 0.7377
+[raw_rtdetr100] epoch 50/50 train 2.5254 val 10.8263 (57.0 min) | fp32_retry 0 nan_skip 0 opt_skip 0 val_nan 0 gpu_drift 0.0e+00
+[raw_rtdetr100] COMPLETE
+  [STASH] chờ upload epoch cuối xong trước khi thoát...
+  [STASH] epoch 50 đã lưu lên stash://bunpmc/projects/finding_seed/seed36_rtdetr101_warmup/raw_rtdetr100 (4 file, 6s)

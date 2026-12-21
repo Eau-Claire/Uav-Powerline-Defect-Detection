@@ -24,7 +24,7 @@ Raw and curated arms always use the same rule.
 Built by `scripts/summarize_seed_val.py` from `defense/camber_logs/finding_seed/`, only for runs with all 50 epochs logged.
 Raw and curated use **different validation sets** (raw 2,272 img / 2,903 box; curated 2,271 / 3,204), so val numbers
 are for checkpoint selection only; raw vs curated is compared on the shared test set.
-Missing: R101 seeds 36/85 (`seed{36,85}_rtdetr101_warmup/`): local logs are mid-training snapshots;
+Missing: R101 seed 85 (`seed85_rtdetr101_warmup/`): local logs are mid-training snapshots (raw 30, curated 3 epochs);
 download the final `results.csv` + `val_map.csv` from Camber and rerun the script.
 
 ## FINAL: Full V5, 3 seeds, unified evaluator (`results/unified_v5_full/`)

@@ -1,4 +1,6 @@
 seed,regime,model,rule,best_epoch,val_mAP50,val_mAP50_95
+36,curated,rtdetr100,min val loss,28,0.7937,0.4273
+36,raw,rtdetr100,min val loss,25,0.7599,0.4052
 36,curated,rtdetr50,min val loss,27,0.7904,0.426
 85,curated,rtdetr50,min val loss,29,0.7986,0.4409
 36,raw,rtdetr50,min val loss,25,0.7659,0.4137
