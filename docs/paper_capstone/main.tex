@@ -58,7 +58,7 @@ Dataset Integration, Annotation Curation, and UAV Model Evaluation}
 
 
 \begin{abstract}
-Unmanned aerial vehicles (UAVs) support power-line inspection, but fragmented datasets and inconsistent annotations complicate detector development and evaluation. We present a versioned benchmark with 22,618 original dataset entries, a unified six-class taxonomy, and eight training-data curation rules followed by human-adjudicated cross-labelling. We compare twelve saved Raw and Curated checkpoints from six YOLO and RT-DETR configurations at seed 42 on a shared, model-assisted operational V5 reference (1,871 images). Curated checkpoints score higher on both aggregate AP metrics for all six configurations, but defect-only mean AP improves for four and declines for two. Curated YOLO26m leads this comparison at $\operatorname{mAP}_{50}=0.8284$, $\operatorname{mAP}_{50-95}=0.4780$, and defect-only mean AP$_{50}=0.7999$. Over three seeds on Full V5, curated YOLO26m reaches $\operatorname{mAP}_{50}=0.8174\pm0.0082$, and curation raises mean mAP$_{50}$ for all six configurations. On the separate Full V5 reference, a seed-42 YOLO26m comparison finds +2.46 percentage points in $\operatorname{mAP}_{50}$ for Full Curated versus Raw, while random removal yields $-0.27$ points. An original-label sensitivity check preserves the mAP$_{50}$ and defect-only rankings among the six curated checkpoints, and a same-image comparison shows that healthy-insulator AP is sensitive to reference revisions. These results are descriptive: validation annotations and checkpoint-selection procedures differ, and V5 is not an independent annotation audit. Code is available at \url{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection}.
+Unmanned aerial vehicles (UAVs) support power-line inspection, but fragmented datasets and inconsistent annotations complicate detector development and evaluation. We present a versioned benchmark with 22,618 original dataset entries, a unified six-class taxonomy, and eight training-data curation rules followed by human-adjudicated cross-labelling. We compare twelve saved Raw and Curated checkpoints from six YOLO and RT-DETR configurations at seed 42 on a shared, model-assisted operational V5 reference (1,871 images). Curated checkpoints score higher on both aggregate AP metrics for all six configurations, but defect-only mean AP improves for four and declines for two. Curated YOLO26m leads this comparison at $\operatorname{mAP}_{50}=0.8284$, $\operatorname{mAP}_{50-95}=0.4780$, and defect-only mean AP$_{50}=0.7999$. Over three seeds on Full V5, curated YOLO26m reaches $\operatorname{mAP}_{50}=0.8174\pm0.0082$, and curation raises mean mAP$_{50}$ for all six configurations. On the separate Full V5 reference, a seed-42 YOLO26m comparison finds +2.46 percentage points in $\operatorname{mAP}_{50}$ for Full Curated versus Raw, while random removal yields $-0.27$ points. On original labels, however, Raw scores higher mean mAP$_{50}$ for five of six configurations because curated models detect healthy insulators that the original labels omit; an original-label check preserves the rankings among curated checkpoints, and a same-image comparison shows that healthy-insulator AP is sensitive to reference revisions. These results are descriptive: validation annotations and checkpoint-selection procedures differ, and V5 is not an independent annotation audit. Code is available at \url{https://github.com/Eau-Claire/Uav-Powerline-Defect-Detection}.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Data-Centric AI, Object Detection, Power-Line Inspection,
@@ -475,7 +475,43 @@ RT-DETR-R101 & 0.7714/0.4198/0.7705 & 0.8079/0.4606/0.7790 & +3.65/+4.08/+0.85\\
 \end{adjustbox}
 \end{table}
 
-The mAP$_{50}$ and MEAN\_5 rankings are preserved across these two references; some mAP$_{50-95}$ ranks change. YOLO26m remains first on all three metrics. Operational V5 scores are higher by an average of 4.53 percentage points in mAP$_{50}$ (range 3.65--4.80) and 1.80 points in MEAN\_5 (range 0.85--2.30). These differences reflect both annotation revisions and the minimum-side filter; the table alone cannot separate their contributions. No Raw checkpoint is included on \texttt{test\_main\_v1}, so it cannot test the Raw--Curated contrast on original labels.
+The mAP$_{50}$ and MEAN\_5 rankings are preserved across these two references; some mAP$_{50-95}$ ranks change. YOLO26m remains first on all three metrics. Operational V5 scores are higher by an average of 4.53 percentage points in mAP$_{50}$ (range 3.65--4.80) and 1.80 points in MEAN\_5 (range 0.85--2.30). These differences reflect both annotation revisions and the minimum-side filter; the table alone cannot separate their contributions.
+
+\paragraph{Raw versus Curated on original labels.} The unified evaluation also scores all 36 main three-seed checkpoints on \texttt{test\_main\_v1}, so the Raw--Curated contrast can be measured on original labels (Table~\ref{tab:v1-raw-curated}). On these labels, mean mAP$_{50}$ is higher for Raw in five of six configurations (by 1.07 to 4.33 points) and higher for Curated only for RT-DETR-R101 (+0.58). The difference is concentrated in the healthy-insulator class: curated checkpoints lose 11.5 to 17.8 points of insulator AP$_{50}$ on original labels but gain 12.1 to 15.9 points on Full V5, whose 215 added boxes label intact strings left unannotated by several sources. Defect-only MEAN\_5 on original labels is higher for Curated in three configurations (YOLO11m, RT-DETR-R50, RT-DETR-R101) and lower in three. The aggregate Raw--Curated ordering therefore depends on whether unlabeled healthy insulators count as false positives, and the curated advantage on V5 should not be read as a defect-detection gain.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three-seed means of the same 36 checkpoints on original labels (\texttt{test\_main\_v1}, 1,931 images, 2,562 boxes) and on Full V5 (1,931 images, 2,769 boxes). Ins.\ denotes insulator AP$_{50}$. Source: \texttt{unified\_v5\_full/main\_3seed\_v1\_original.csv} and \texttt{raw/summary\_long.csv}.}
+\label{tab:v1-raw-curated}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llccccc}
+\toprule
+ & & \multicolumn{3}{c}{\texttt{test\_main\_v1} (original)} & \multicolumn{2}{c}{Full V5}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Train & Model & mAP$_{50}$ & MEAN\_5 & Ins. & mAP$_{50}$ & Ins.\\
+\midrule
+Raw & YOLO11n & 0.7456 & 0.7076 & 0.9354 & 0.7321 & 0.7992\\
+Curated & YOLO11n & 0.7023 & 0.6913 & 0.7575 & 0.7401 & 0.9202\\
+\midrule
+Raw & YOLO11m & 0.7676 & 0.7309 & 0.9506 & 0.7591 & 0.8125\\
+Curated & YOLO11m & 0.7497 & 0.7392 & 0.8023 & 0.7865 & 0.9497\\
+\midrule
+Raw & YOLO26n & 0.7794 & 0.7467 & 0.9425 & 0.7662 & 0.8043\\
+Curated & YOLO26n & 0.7428 & 0.7375 & 0.7694 & 0.7831 & 0.9335\\
+\midrule
+Raw & YOLO26m & 0.8084 & 0.7774 & 0.9633 & 0.7980 & 0.8232\\
+Curated & YOLO26m & 0.7783 & 0.7730 & 0.8052 & 0.8174 & 0.9561\\
+\midrule
+Raw & RT-DETR-R50 & 0.7497 & 0.7224 & 0.8861 & 0.7359 & 0.7565\\
+Curated & RT-DETR-R50 & 0.7390 & 0.7343 & 0.7626 & 0.7740 & 0.8989\\
+\midrule
+Raw & RT-DETR-R101 & 0.7441 & 0.7201 & 0.8638 & 0.7263 & 0.7365\\
+Curated & RT-DETR-R101 & 0.7499 & 0.7501 & 0.7489 & 0.7765 & 0.8951\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
 
 \subsection{Paired Annotation-Version Sensitivity}
 \begin{table}[htbp]
@@ -622,7 +658,7 @@ The operational results separate aggregate detection accuracy from performance o
 Exact-hash checks found no cross-split duplicates, while dHash distance at most four flagged 53 test and 80 validation images as near training images. In a separate seed-85 endpoint analysis on the 1,931-image cross-labelled version, excluding those 53 images moves F1 from 0.855 to 0.853 and foreign-object F1 from 0.765 to 0.719; this is distinct from the operational V5 benchmark and does not establish causal leakage. Field evaluation, verified source mappings and license verification remain necessary.
 
 \subsection{Experimental controls and annotation reliability}
-The seed-42 comparison is limited by differing validation annotation versions and test-optimized operating points. The curated checkpoints are manually selected epochs, whereas comparable later Full V5 groups use their recorded validation-selection rules. The observed spreads do not isolate training stochasticity. The published V5 audit lacks per-box human accept/reject records for the 215 consensus additions. Also, the original-label sensitivity check does not include Raw checkpoints, so it cannot estimate the Raw--Curated contrast on that reference.
+The seed-42 comparison is limited by differing validation annotation versions and test-optimized operating points. The curated checkpoints are manually selected epochs, whereas comparable later Full V5 groups use their recorded validation-selection rules. The observed spreads do not isolate training stochasticity. The published V5 audit lacks per-box human accept/reject records for the 215 consensus additions. On original labels Raw scores higher mean mAP$_{50}$ than Curated for five of six configurations, so the reported aggregate gains depend on the revised insulator labels.
 
 The matched controls include random removal and removal-only, but neither isolates correction alone. A correction-only run, a low-cost geometric-cleaning baseline, and replication across seeds are needed to distinguish the contributions of label corrections, sample selection, and dataset size. The available records do not support a quantitative estimate of reviewer effort or inter-reviewer agreement.
 
