@@ -1,0 +1,18 @@
+Item,Value / status
+Protocol ID,cbb3584206
+Coverage,58/58 completed; zero YOLO cross-check failures
+V5 full,"1931 images / 2769 boxes / 124 backgrounds; model-consensus-assisted exploratory, not independent"
+V1 original,"1931 images / 2562 boxes / 145 backgrounds; same images, original human labels; metrics not printed in supplied log"
+Operational V5,1871 images / 2467 boxes / 124 backgrounds; metrics not printed in supplied log
+Source,stash://bunpmc/projects/finding_nemo/eval/test_main_v5_unified_eval_20261208/pcbb3584206
+Bundle SHA256,5b9c59dea1b5b7d0257a3cb938eb9f9a7a7ad9c304c8bb95b2e3b7a91d3ce51a
+Evaluator,Ultralytics 8.4.172; transformers 5.20.2; 640 px; conf .001; max det 300; common AP scorer
+Cross-check,Max absolute Δ mAP50 .00011; mAP50–95 .00081; tolerance .002
+Hardware,28 CPU runs resumed; 30 Tesla T4 runs; do not pool timing
+Mean SD,New tab uses sample SD from rounded 4-decimal run values. RT-DETR seed42 not pooled with seed36/85.
+Legacy Mean SD,Old tab contains apparent wrong-column formulas (epochs/loss in mAP); use Unified V5 mean SD for test results.
+Missing,Per-class AP and V1/operational metrics require summary_long.csv; correction-only not in manifest
+F1,Harmonic mean of macro P and R; not mean per-class F1
+V5 label caveat,215 model-proposed insulator boxes; V5 not independent; MEAN-5 may change with other label edits.
+Seed 42,RT-DETR raw checkpoint selection unverified; curated max val mAP50–95
+Source precision,Run values transcribed from final printed summary (4 decimals); mean/SD calculated from rounded values.

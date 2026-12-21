@@ -1,0 +1,8 @@
+Variant,Run ID,Precision,Recall,F1,mAP50,mAP50–95,MEAN-5,Δ mAP50 vs Raw (pp),Δ mAP50–95 vs Raw (pp)
+Raw,s42_raw_yolo26m,0.861,0.7335,0.7921,0.7978,0.4412,0.7929,0,0
+Random removal,s42_abl_random_removal_yolo26m,0.8348,0.7543,0.7925,0.7951,0.4353,0.7894,-0.27,-0.59
+Removal-only,s42_abl_removal_only_yolo26m,0.85,0.7443,0.7936,0.8007,0.442,0.7971,0.29,0.08
+Eight-rule,s42_8rule_yolo26m,0.8668,0.737,0.7967,0.8055,0.4415,0.8031,0.77,0.03
+Full Curated,s42_fn_best_yolo26m,0.8619,0.7601,0.8078,0.8224,0.4645,0.7963,2.46,2.33
+Full Curated (epoch45),s42_fn_hand_yolo26m,0.8587,0.7594,0.806,0.823,0.4663,0.7972,2.52,2.51
+Correction-only,Not evaluated,,,,,,,,

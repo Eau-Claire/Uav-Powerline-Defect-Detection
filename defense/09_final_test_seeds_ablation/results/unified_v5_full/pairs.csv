@@ -1,0 +1,19 @@
+Model,Seed,Raw run,Curated run,Raw mAP50,Curated mAP50,Δ mAP50 (pp),Raw mAP50–95,Curated mAP50–95,Δ mAP50–95 (pp),Raw MEAN-5,Curated MEAN-5,Δ MEAN-5 (pp),Selection note
+yolo11n,36.0,s36_raw_yolo11n,s36_curated_yolo11n,0.7335,0.7312,-0.23,0.4,0.4061,0.61,0.7215,0.6937,-2.78,yolo_fitness
+yolo11n,42.0,s42_raw_yolo11n,s42_fn_best_yolo11n,0.7219,0.7495,2.76,0.3913,0.413,2.17,0.7065,0.7154,0.89,yolo_fitness
+yolo11n,85.0,s85_raw_yolo11n,s85_curated_yolo11n,0.7409,0.7397,-0.12,0.402,0.4124,1.04,0.7281,0.7033,-2.48,yolo_fitness
+yolo11m,36.0,s36_raw_yolo11m,s36_curated_yolo11m,0.7373,0.7899,5.26,0.3927,0.4393,4.66,0.7218,0.7577,3.59,yolo_fitness
+yolo11m,42.0,s42_raw_yolo11m,s42_fn_best_yolo11m,0.7729,0.7847,1.18,0.4215,0.4368,1.53,0.7658,0.7518,-1.4,yolo_fitness
+yolo11m,85.0,s85_raw_yolo11m,s85_curated_yolo11m,0.7671,0.7849,1.78,0.419,0.4447,2.57,0.7576,0.752,-0.56,yolo_fitness
+yolo26n,36.0,s36_raw_yolo26n,s36_curated_yolo26n,0.7643,0.7804,1.61,0.4123,0.4336,2.13,0.7561,0.7487,-0.74,yolo_fitness
+yolo26n,42.0,s42_raw_yolo26n,s42_fn_best_yolo26n,0.7687,0.7851,1.64,0.4193,0.4342,1.49,0.7622,0.7562,-0.6,yolo_fitness
+yolo26n,85.0,s85_raw_yolo26n,s85_curated_yolo26n,0.7655,0.7837,1.82,0.4121,0.4362,2.41,0.7574,0.7541,-0.33,yolo_fitness
+yolo26m,36.0,s36_raw_yolo26m,s36_curated_yolo26m,0.8017,0.8079,0.62,0.4415,0.4564,1.49,0.7978,0.7781,-1.97,yolo_fitness
+yolo26m,42.0,s42_raw_yolo26m,s42_fn_best_yolo26m,0.7978,0.8224,2.46,0.4412,0.4645,2.33,0.7929,0.7963,0.34,yolo_fitness
+yolo26m,85.0,s85_raw_yolo26m,s85_curated_yolo26m,0.7946,0.8218,2.72,0.4314,0.4655,3.41,0.7882,0.7945,0.63,yolo_fitness
+rtdetr50,36.0,s36_raw_rtdetr50,s36_curated_rtdetr50,0.7498,0.7703,2.05,0.3917,0.4161,2.44,0.7474,0.7443,-0.31,min_val_loss
+rtdetr50,42.0,s42_raw_rtdetr50,s42_fn_best_rtdetr50,0.7376,0.7946,5.7,0.3998,0.4424,4.26,0.7325,0.7655,3.3,Different / unverified selection; descriptive only
+rtdetr50,85.0,s85_raw_rtdetr50,s85_curated_rtdetr50,0.7202,0.759,3.88,0.3689,0.4194,5.05,0.7154,0.7341,1.87,min_val_loss
+rtdetr101,36.0,s36_raw_rtdetr101,s36_curated_rtdetr101,0.7109,0.7724,6.15,0.3845,0.4138,2.93,0.7041,0.7524,4.83,min_val_loss
+rtdetr101,42.0,s42_raw_rtdetr101,s42_fn_best_rtdetr101,0.7398,0.7962,5.64,0.3897,0.4389,4.92,0.7419,0.7727,3.08,Different / unverified selection; descriptive only
+rtdetr101,85.0,s85_raw_rtdetr101,s85_curated_rtdetr101,0.7282,0.757,2.88,0.3942,0.4114,1.72,0.7267,0.7305,0.38,min_val_loss

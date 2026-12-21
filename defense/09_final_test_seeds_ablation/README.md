@@ -26,3 +26,14 @@ Raw and curated use **different validation sets** (raw 2,272 img / 2,903 box; cu
 are for checkpoint selection only; raw vs curated is compared on the shared test set.
 Missing: R101 seeds 36/85 (`seed{36,85}_rtdetr101_warmup/`): local logs are mid-training snapshots;
 download the final `results.csv` + `val_map.csv` from Camber and rerun the script.
+
+## FINAL: Full V5, 3 seeds, unified evaluator (`results/unified_v5_full/`)
+Source: Google Sheet `TAIMMA2027_Benchmark_Revision` (tabs "Unified V5 *"), protocol `cbb3584206`,
+`stash://bunpmc/projects/finding_nemo/eval/test_main_v5_unified_eval_20261208/pcbb3584206`; 58/58 runs, bundle sha256 5b9c59de…ce51a,
+Ultralytics 8.4.172 + transformers 5.20.2, 640 px, conf 0.001, max det 300. This is the source of paper Table 3
+(curated YOLO26m 0.8174 ± 0.0082).
+- `runs.csv`, `pairs.csv`, `ablation.csv`, `protocol.csv`: copied from the sheet.
+- `mean_sd_recomputed.csv`: recomputed from `runs.csv` (main checkpoints only). The sheet's "Unified V5 mean SD" tab
+  has misaligned formulas (e.g. yolo11n raw 0.7818 vs true 0.7321); do not use it.
+- Caveats: seed-42 RT-DETR raw checkpoint rule is unverified; curated yolo11n is below raw on mAP50 at seeds 36 and 85
+  (−0.23, −0.12 pp) although mAP50-95 is higher.
