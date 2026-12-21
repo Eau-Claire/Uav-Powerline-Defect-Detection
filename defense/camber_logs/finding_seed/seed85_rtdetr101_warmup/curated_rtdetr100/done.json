@@ -1,0 +1,12 @@
+{
+  "run_key": "curated_rtdetr100",
+  "seed": 85,
+  "epochs": 50,
+  "best_epoch": 34,
+  "best_val_loss": 10.031961209337476,
+  "best_map_epoch": 34,
+  "best_val_mAP50": 0.7921,
+  "best_val_mAP50_95": 0.4276,
+  "best_val_MEAN_5": 0.7726,
+  "completed_at": "2026-12-07 05:29:34"
+}
