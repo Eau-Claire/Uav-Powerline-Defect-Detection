@@ -19,3 +19,10 @@ Full V5 3-seed results (paper Table 3, 0.8174) are **not** in this repo or in th
 - Seeds 36/85 YOLO: Ultralytics 8.4.172 `best.pt` = best val mAP50-95 (fitness).
 - Seeds 36/85 RT-DETR: custom loop `best.pt` = lowest val loss (`best_map.pt` = best val mAP50, saved but not used for scoring).
 Raw and curated arms always use the same rule.
+
+## Validation at the scored checkpoint (`results/seeds_val_best_checkpoint.csv`)
+Built by `scripts/summarize_seed_val.py` from `defense/camber_logs/finding_seed/`, only for runs with all 50 epochs logged.
+Raw and curated use **different validation sets** (raw 2,272 img / 2,903 box; curated 2,271 / 3,204), so val numbers
+are for checkpoint selection only; raw vs curated is compared on the shared test set.
+Missing: R101 seeds 36/85 (`seed{36,85}_rtdetr101_warmup/`): local logs are mid-training snapshots;
+download the final `results.csv` + `val_map.csv` from Camber and rerun the script.

@@ -1,0 +1,21 @@
+seed,regime,model,rule,best_epoch,val_mAP50,val_mAP50_95
+36,curated,rtdetr50,min val loss,27,0.7904,0.426
+85,curated,rtdetr50,min val loss,29,0.7986,0.4409
+36,raw,rtdetr50,min val loss,25,0.7659,0.4137
+85,raw,rtdetr50,min val loss,16,0.7585,0.3921
+36,curated,yolo11m,max val mAP50-95,39,0.81248,0.45701
+85,curated,yolo11m,max val mAP50-95,48,0.81295,0.46527
+36,raw,yolo11m,max val mAP50-95,50,0.76978,0.41448
+85,raw,yolo11m,max val mAP50-95,49,0.79658,0.43757
+36,curated,yolo11n,max val mAP50-95,48,0.77854,0.42686
+85,curated,yolo11n,max val mAP50-95,49,0.77961,0.43185
+36,raw,yolo11n,max val mAP50-95,50,0.75657,0.4069
+85,raw,yolo11n,max val mAP50-95,50,0.76659,0.41357
+36,curated,yolo26m,max val mAP50-95,39,0.82723,0.47243
+85,curated,yolo26m,max val mAP50-95,50,0.8406,0.47961
+36,raw,yolo26m,max val mAP50-95,48,0.81585,0.45559
+85,raw,yolo26m,max val mAP50-95,47,0.81069,0.45102
+36,curated,yolo26n,max val mAP50-95,40,0.80702,0.44857
+85,curated,yolo26n,max val mAP50-95,44,0.78946,0.44352
+36,raw,yolo26n,max val mAP50-95,50,0.78794,0.42568
+85,raw,yolo26n,max val mAP50-95,38,0.79545,0.42751
