@@ -1,0 +1,15 @@
+test_set,ablation,mAP50,mAP50_95,MEAN_5
+v5_full,full_m1234,0.823,0.4658,0.7972
+v5_full,loo_m124,0.7974,0.4145,0.7931
+v5_full,loo_m134,0.7935,0.4233,0.7878
+v5_full,m2_cd,0.7928,0.4326,0.7874
+v5_full,m3_eg,0.7911,0.431,0.7844
+v5_full,loo_m234,0.7907,0.4112,0.7851
+v5_full,m1_abf,0.7895,0.433,0.7833
+v5_operational,full_m1234,0.8284,0.478,0.7999
+v5_operational,loo_m124,0.7923,0.4187,0.7924
+v5_operational,loo_m134,0.7898,0.4279,0.7884
+v5_operational,m2_cd,0.7893,0.4377,0.7884
+v5_operational,m3_eg,0.7881,0.437,0.7862
+v5_operational,loo_m234,0.787,0.416,0.7848
+v5_operational,m1_abf,0.7864,0.4377,0.7841

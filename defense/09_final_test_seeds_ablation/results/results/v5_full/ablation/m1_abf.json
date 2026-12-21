@@ -1,0 +1,58 @@
+{
+  "run_key": "yolo26m",
+  "model_key": "yolo26m",
+  "checkpoint_path": "/kaggle/working/defense_1_2_multiseed/weights/ablation/m1_abf/best.pt",
+  "evaluation_split": "test",
+  "evaluation_dataset_yaml": "/kaggle/working/defense_1_2_multiseed/results/v5_full/dataset_local.yaml",
+  "images_evaluated": "all",
+  "accuracy": {
+    "precision": 0.8451,
+    "recall": 0.7372,
+    "f1_score": 0.7875,
+    "mAP50": 0.7895,
+    "mAP50_95": 0.433,
+    "MEAN_5_defect_ap50": 0.7833,
+    "per_class": {
+      "insulator": {
+        "ap50": 0.8203,
+        "ap50_95": 0.5824
+      },
+      "insulator_broken": {
+        "ap50": 0.8442,
+        "ap50_95": 0.4318
+      },
+      "insulator_flashover": {
+        "ap50": 0.6781,
+        "ap50_95": 0.2585
+      },
+      "bird_nest": {
+        "ap50": 0.9161,
+        "ap50_95": 0.4783
+      },
+      "foreign_object": {
+        "ap50": 0.7486,
+        "ap50_95": 0.4881
+      },
+      "broken_strand": {
+        "ap50": 0.7297,
+        "ap50_95": 0.3589
+      }
+    }
+  },
+  "hardware": {
+    "parameters_m": 21.78,
+    "gflops": 75.0,
+    "latency_ms": 35.94,
+    "fps": 27.8,
+    "inference_peak_vram_mb": 367.7
+  },
+  "evaluated_at": "2026-12-13 04:22:33",
+  "group": "ablation",
+  "run": "m1_abf",
+  "test_set": "v5_full",
+  "checkpoint_origin": "stash://bunpmc/projects/finding_dori/yolo26m_m1_a_b_f/weights/best.pt",
+  "checkpoint_sha256": "45a0848f875aa9e706c0a26169c0f1054bbfb78b03e188c62cae6d32e5caca04",
+  "gpu": "Tesla T4",
+  "ultralytics": "8.4.172",
+  "torch": "2.11.0+cu130"
+}
