@@ -11,7 +11,7 @@ Models were trained on `finding_nemo_human_reviewed_6cls_20261101.tar.gz` (train
 | `results/ablation_summary.csv` | Full V5 (1,931 / 2,769) and Operational V5 | rule ablation, YOLO26m |
 | `results/*.json` | as named | raw metric dumps |
 
-Full V5 3-seed results (paper Table 3, 0.8174) are **not** in this repo or in the stash folders checked
+Full V5 3-seed results (paper Table 3, 0.8174) are in `results/unified_v5_full/` (see FINAL section below); they were not in the stash folders first checked
 (`finding_seed/defense_1_2_multiseed_results`, `defense_1_1_final_test_results`); only Operational V5 has 3 seeds.
 
 ## Checkpoint (`best.pt`) selection, validation set only
